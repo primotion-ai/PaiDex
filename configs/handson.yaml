@@ -1,0 +1,97 @@
+stage: posttrain
+benchmark: handson
+initial_checkpoint: weights/4b
+output: runs/handson
+data:
+  data_root: datasets/handson
+  image_size: 256
+  views:
+  - front
+  - wrist_left
+  - wrist_right
+  state_dim: 58
+  action_dim: 58
+  horizon: 32
+  world_T_head_optical: posttrain/adapters/handson/manifest/world_T_head_optical.npy
+  video_keys:
+  - observation.images.front
+  - observation.images.wrist_left
+  - observation.images.wrist_right
+  representation: handson_observation_wrist_relative_absolute_fingers58
+training:
+  max_steps: 70000
+  sampling_strategy: shuffled_episode_groups
+  seed: 42
+  learning_rate: 2.0e-05
+  min_learning_rate: 2.0e-07
+  weight_decay: 0.01
+  adam_betas:
+  - 0.9
+  - 0.95
+  clip_grad_norm: 1.0
+  num_workers: 8
+  prefetch_factor: 2
+  flow_repeats: 1
+  flow_parallel_samples: 1
+  find_unused_parameters: true
+  action_flow_schedule: pi05_noise_beta
+  loss_weights:
+    action: 1.0
+    subtask: 0.0
+    discrete: 0.0
+  action_group_loss_weights:
+    xyz: 1.0
+    rotation: 1.0
+    joint: 1.0
+  compute_discrete_loss: false
+  compute_subtask_loss: false
+  checkpoint_action_layers: true
+  gradient_checkpointing: true
+  windows_per_group: 4
+  sampler_seed: 0x78c4065a
+  noise_seed: 0x78c406be
+  fla_conv_warmup:
+    enabled: true
+    mode: distributed_full
+    l2norm: true
+    max_tokens: 1025
+inference:
+  checkpoint: weights/handson
+  flow_steps: 10
+  replan: 16
+  camera: posttrain/adapters/handson/handson_ae/fixed_camera.json
+model:
+  tiny: false
+  local_model_path: models/Qwen3.5-4B
+  load_weights: false
+  dtype: bfloat16
+  action_dim: 58
+  horizon: 32
+  bins: 256
+  mot_width: 1024
+  mot_layers: 32
+  mot_heads: 8
+  state_dim: 58
+  linear_attention_impl: fla
+  vision_attention_impl: batched_sdpa
+  causal_conv_impl: fla
+  compile_backbone_norms: true
+  action_expert: original_joint_prefix_v1
+  use_state: true
+  mot_final_norm: rmsnorm
+  head_motion_conditioning: false
+  head_motion_fps: 30.0
+  head_prediction: false
+  phoenix:
+    enabled: false
+  hand126_rvq:
+    enabled: false
+  joint58_rvq:
+    enabled: false
+    auxiliary_loss_enabled: false
+  head_normalization: null
+  action_output_hidden_dim: 67
+  continuous_state_token:
+    vocab_size: 281090
+    token_id: 281089
+manifest_dir: posttrain/adapters/handson/manifest

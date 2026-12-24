@@ -1,0 +1,21 @@
+{
+  "model_name": "Qwen3.8-27B",
+  "gpus": [
+    "0"
+  ],
+  "port_base": 18340,
+  "batch_videos": 16,
+  "scan_interval_seconds": 300,
+  "stable_seconds": 300,
+  "probe_workers": 12,
+  "lease_seconds": 600,
+  "free_gpu_max_mib": 1024,
+  "min_free_state_gib": 50,
+  "min_free_scratch_gib": 100,
+  "model_path": "models/Qwen3.8-27B",
+  "human_root": "datasets/human",
+  "ego_root": "datasets/egoscale",
+  "state_root": "runs/annotations",
+  "cache_root": "runs/annotation_cache",
+  "scratch_root": "runs/annotation_tmp"
+}

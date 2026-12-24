@@ -1,0 +1,2 @@
+# Tested serving version; install in a separate CUDA-capable environment.
+vllm==0.29.0

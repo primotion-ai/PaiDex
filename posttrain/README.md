@@ -1,0 +1,64 @@
+# Paidex Post-Training
+
+[Paidex](../README.md) · [Checkpoints](README.md#load-checkpoint) · [Evaluation](README.md#evaluation-guide) · [Training](README.md#training)
+
+All three benchmarks use the same training and inference commands. Choose a benchmark below, then run the commands from the repository root in the [main environment](../README.md#installation).
+
+## Load Checkpoint
+
+Put the Qwen3.5-4B configuration, tokenizer, image processor, and chat template in `models/Qwen3.5-4B/`. Save the [benchmark checkpoint](../README.md#checkpoints) as `weights/$TASK/model.safetensors`.
+
+```bash
+TASK=handson
+CFG="configs/$TASK.yaml"
+python -m posttrain.infer --config "$CFG" --checkpoint "weights/$TASK" --device cuda --check
+```
+
+## Evaluation Guide
+
+Set `TASK` in the [load command](README.md#load-checkpoint) and use the same shell for inference. Save the state under `state` and each RGB image under its camera name in `observation.npz`. Put the remaining fields in `observation.json`.
+
+### HandsOn
+
+Use `TASK=handson` with [handson.yaml](../configs/handson.yaml). Supply a 52-element state, RGB images named `front`, `wrist_left`, and `wrist_right`, and an `instruction` in JSON. The policy returns a 52-element command. [Run inference](README.md#run-inference)
+
+### DexJoCo-X
+
+Use `TASK=dexjoco-x` with [dexjoco-x.yaml](../configs/dexjoco-x.yaml). Supply a `(2, 31)` state in right–left order and 256 × 256 RGB images named `front` and `wrist_right`. Add `wrist_left` for bimanual tasks.
+
+Set `hand`, `task_id`, and the scene’s `contract` object in JSON. The policy returns a `(2, 28)` command. [Run inference](README.md#run-inference)
+
+### Bench2Dex
+
+Use `TASK=bench2dex` with [bench2dex.yaml](../configs/bench2dex.yaml). Supply joint positions and RGB images named `cam_stereo_left`, `cam_wrist_left`, and `cam_wrist_right`. Set `task_id` and `instruction` in JSON. Optional fields are `names` and `robot`. [Run inference](README.md#run-inference)
+
+### Run Inference
+
+Run one observation through the policy and save the first command in the benchmark's native format.
+
+```bash
+python -m posttrain.infer --config "$CFG" \
+  --input observation.npz --metadata observation.json --output command.npy
+```
+
+For simulator integration, combine the JSON fields with `state` and an `images` dictionary in `obs`. Pass the latest state to `plan.command` at each time step.
+
+Request a new plan after `plan.length` commands and increment `query_index`. Reset it to zero at the start of each episode.
+
+```python
+from posttrain.infer import Policy
+
+policy = Policy("configs/handson.yaml", device="cuda")
+plan = policy.predict(obs, episode_seed=seed, query_index=0)
+command = plan.command(0, obs["state"])
+```
+
+## Training
+
+Training starts from `weights/4b/model.safetensors`. Place the dataset in the directory specified by `data.data_root`. Run `--prepare` once, then launch training on [each node](../pretrain/README.md#training).
+The default number of updates is 30,000 for Bench2Dex, 70,000 for HandsOn, and 60,000 for DexJoCo-X. Override it with `--max-steps N` or `PAIDEX_MAX_STEPS`.
+
+```bash
+python -m posttrain.launch --config "$CFG" --prepare
+python -m posttrain.launch --config "$CFG"
+```

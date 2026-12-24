@@ -1,0 +1,98 @@
+format: extracted_images
+storage_format: video32_joint67_h265_crf18_intra_v1
+representation: bimanual_wuji_joint58_absolute_B_v1
+action_delta_mode: absolute
+action_fields:
+- left_hand/wrist_wuji20_absolute
+- right_hand/wrist_wuji20_absolute
+horizon: 32
+image_size: 448
+image_resize_mode: stretch
+include_head_pose: false
+video_keys:
+- base_0_camera/rgb/image
+task_text_format: task_name_details_v1
+augmentation:
+  enabled: true
+  recipe: pi05_pytorch
+  crop_fraction: 0.95
+  rotation_degrees: 5.0
+  brightness: 0.3
+  contrast: 0.4
+  saturation: 0.5
+label_source: stored_B
+head_motion_conditioning:
+  enabled: true
+  cache_root: null
+  translation_scale: 0.03
+  rotation_scale: 0.1
+  storage: manifest
+head_motion_target: true
+data_root: datasets/video32
+video32_cache_packs: 2
+video32_verify_rgb: false
+video32_bundles:
+- name: previous
+  pack_id_offset: 0
+- name: remaining
+  pack_id_offset: 1099511627776
+- name: egostandard
+  pack_id_offset: 2199023255552
+- name: human_3
+  pack_id_offset: 3298534883328
+- name: human_4
+  pack_id_offset: 4398046511104
+- name: human_5
+  pack_id_offset: 5497558138880
+- name: human_6
+  pack_id_offset: 6597069766656
+- name: human_7
+  pack_id_offset: 7696581394432
+- name: human_8
+  pack_id_offset: 8796093022208
+- name: human_9
+  pack_id_offset: 9895604649984
+- name: human_10
+  pack_id_offset: 10995116277760
+- name: egoscale_11
+  pack_id_offset: 12094627905536
+- name: human_12
+  pack_id_offset: 13194139533312
+- name: human_13
+  pack_id_offset: 14293651161088
+- name: human_14
+  pack_id_offset: 15393162788864
+- name: egoscale_15
+  pack_id_offset: 16492674416640
+- name: human_16
+  pack_id_offset: 17592186044416
+- name: egoscale_17
+  pack_id_offset: 18691697672192
+phoenix_image_size: 448
+hand126_rvq_targets: false
+joint58_rvq_targets: true
+subtask_shuffle:
+  enabled: true
+  egoscale_swap_probability: 0.5
+  egostand_keep_labels_probability: 0.5
+  unparseable_egoscale: preserve_original
+  orders:
+  - left,right,scene
+  - right,left,scene
+  - scene,left,right
+  - scene,right,left
+  preserve_punctuation: true
+  online: true
+  rng_mode: sample_epoch_v1
+  seed: 42
+video32_human_published_overlay: null
+video32_subtask_overlay: null
+video32_egostandard_subtask_overlay: null
+video32_aligned_stream_overlay: text_overlays/stream.sqlite
+published_release: true
+head_quantile_normalization: true
+max_text_tokens: 1024
+action_target_mode: observation_wrist_only
+wrist_normalization: stepwise_abs_p99
+raw_storage_action_delta_mode: absolute
+sampled_manifest_required: true

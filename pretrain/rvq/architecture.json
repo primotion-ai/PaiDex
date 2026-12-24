@@ -1,0 +1,31 @@
+{
+  "codec_type": "temporal_grouped_wrist_finger4_v1",
+  "normalization_version": "stepwise_wrist_v1",
+  "action_dim": 58,
+  "hidden_dim": 1024,
+  "compression_ratio": 4,
+  "max_robot_types": 1,
+  "max_chunk_length": 32,
+  "encoder": {
+    "num_heads": 8,
+    "num_layers": 12,
+    "dropout": 0.1
+  },
+  "decoder": {
+    "num_heads": 8,
+    "num_layers": 4,
+    "dropout": 0.1
+  },
+  "rvq": {
+    "codebook_size": 2048,
+    "num_quantizers": 4,
+    "use_kmeans_init": true,
+    "use_ema_update": true,
+    "ema_decay": 0.99,
+    "threshold_ema_dead_code": 2
+  },
+  "action_mode": "relative_wrist_t0",
+  "token_layout": "time_part_level",
+  "num_code_tokens": 128,
+  "temporal_alignment": "consecutive_group_contextual_mean"
+}

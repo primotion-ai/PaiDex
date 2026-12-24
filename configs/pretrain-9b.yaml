@@ -1,0 +1,15 @@
+stage: pretrain
+size: 9b
+output: runs/9b
+data:
+  views:
+  - front
+  image_size: 448
+  horizon: 32
+  state_dim: 58
+  action_dim: 67
+inference:
+  checkpoint: weights/9b
+  head: flow
+  flow_steps: 10
+  replan: 32

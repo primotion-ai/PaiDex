@@ -1,0 +1,22 @@
+{
+  "endpoint": "http://127.0.0.1:18112/v1",
+  "model": "Qwen3.8-27B",
+  "rgb_width": 960,
+  "rgb_height": 540,
+  "local_max_tokens": 4400,
+  "parallel_videos": 24,
+  "window_workers": 32,
+  "request_limit": 128,
+  "pool_fps": 8,
+  "base_fps": 1,
+  "window": 8,
+  "context": 0.5,
+  "max_images": 20,
+  "max_pixels": 2097152,
+  "decoder_threads": 2,
+  "render_workers": 8,
+  "decode_pass": "single",
+  "raw_cache_mib": 10000,
+  "prefetch_windows": 1,
+  "overview_context": "full"
+}

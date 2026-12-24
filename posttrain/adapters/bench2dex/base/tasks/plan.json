@@ -1,0 +1,345 @@
+{
+  "seed": 42,
+  "runs": [
+    {
+      "task_ids": [
+        "79"
+      ],
+      "task": "79_bimanual_piano_melody",
+      "embodiment": "xarm_ability",
+      "robot": "multi_xarm7_with_ability",
+      "training_starts": 47522,
+      "norm_windows": 47522,
+      "masked_slots": [],
+      "active_dimensions": 30
+    },
+    {
+      "task_ids": [
+        "61"
+      ],
+      "task": "61_medicine_shoebox_pack",
+      "embodiment": "panda_orca",
+      "robot": "multi_panda_with_orca",
+      "training_starts": 70764,
+      "norm_windows": 70764,
+      "masked_slots": [
+        9,
+        38
+      ],
+      "active_dimensions": 42
+    },
+    {
+      "task_ids": [
+        "34"
+      ],
+      "task": "34_fridge_wine_interhand_pour",
+      "embodiment": "ur5_rh5dg2",
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "training_starts": 72410,
+      "norm_windows": 72410,
+      "masked_slots": [],
+      "active_dimensions": 44
+    },
+    {
+      "task_ids": [
+        "27"
+      ],
+      "task": "27_ball_box_loading",
+      "embodiment": "ur5_wuji",
+      "robot": "multi_ur5_wuji_with_flange",
+      "training_starts": 78840,
+      "norm_windows": 78840,
+      "masked_slots": [],
+      "active_dimensions": 58
+    },
+    {
+      "task_ids": [
+        "22"
+      ],
+      "task": "22_tool_box_loading",
+      "embodiment": "panda_orca",
+      "robot": "multi_panda_with_orca",
+      "training_starts": 47746,
+      "norm_windows": 47746,
+      "masked_slots": [],
+      "active_dimensions": 44
+    },
+    {
+      "task_ids": [
+        "03"
+      ],
+      "task": "03_wine_glass_plate_balance",
+      "embodiment": "xarm_ability",
+      "robot": "multi_xarm7_with_ability",
+      "training_starts": 74016,
+      "norm_windows": 74016,
+      "masked_slots": [],
+      "active_dimensions": 30
+    },
+    {
+      "task_ids": [
+        "21"
+      ],
+      "task": "21_condiment_box_loading",
+      "embodiment": "ur5_wuji",
+      "robot": "multi_ur5_wuji_with_flange",
+      "training_starts": 63390,
+      "norm_windows": 63390,
+      "masked_slots": [],
+      "active_dimensions": 58
+    },
+    {
+      "task_ids": [
+        "60"
+      ],
+      "task": "60_breadbasket_fast_food_loading",
+      "embodiment": "ur5_rh5dg2",
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "training_starts": 69864,
+      "norm_windows": 69864,
+      "masked_slots": [],
+      "active_dimensions": 44
+    },
+    {
+      "task_ids": [
+        "07"
+      ],
+      "task": "07_citrus_plate_loading",
+      "embodiment": "ur5_rh5dg2",
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "training_starts": 48164,
+      "norm_windows": 48164,
+      "masked_slots": [
+        15,
+        44,
+        48
+      ],
+      "active_dimensions": 41
+    },
+    {
+      "task_ids": [
+        "06"
+      ],
+      "task": "06_fruit_bowl_loading",
+      "embodiment": "ur5_rh56dfx",
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "training_starts": 46498,
+      "norm_windows": 46498,
+      "masked_slots": [],
+      "active_dimensions": 30
+    },
+    {
+      "task_ids": [
+        "08"
+      ],
+      "task": "08_frypan_stand_pour",
+      "embodiment": "ur5_schunk",
+      "robot": "multi_ur5_schunk_hand_with_flange",
+      "training_starts": 65878,
+      "norm_windows": 65878,
+      "masked_slots": [
+        26
+      ],
+      "active_dimensions": 35
+    },
+    {
+      "task_ids": [
+        "09"
+      ],
+      "task": "09_cleaner_moisturizer_box_loading",
+      "embodiment": "xarm_leap",
+      "robot": "multi_xarm7_with_leap",
+      "training_starts": 48356,
+      "norm_windows": 48356,
+      "masked_slots": [
+        10,
+        11,
+        12
+      ],
+      "active_dimensions": 41
+    },
+    {
+      "task_ids": [
+        "12"
+      ],
+      "task": "12_screwdriver_box_and_hammer",
+      "embodiment": "ur5_rh56dfx",
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "training_starts": 78944,
+      "norm_windows": 78944,
+      "masked_slots": [],
+      "active_dimensions": 30
+    },
+    {
+      "task_ids": [
+        "24"
+      ],
+      "task": "24_stationery_category_sorting",
+      "embodiment": "rm65_revo2",
+      "robot": "multi_rm_65_with_revo2",
+      "training_starts": 104204,
+      "norm_windows": 104204,
+      "masked_slots": [],
+      "active_dimensions": 30
+    },
+    {
+      "task_ids": [
+        "26"
+      ],
+      "task": "26_canned_food_tray_line_arrangement",
+      "embodiment": "kuka_sharpa",
+      "robot": "multi_iiwa7_with_sharpa",
+      "training_starts": 63938,
+      "norm_windows": 63938,
+      "masked_slots": [],
+      "active_dimensions": 58
+    },
+    {
+      "task_ids": [
+        "32"
+      ],
+      "task": "32_baking_tray_prep_with_tools",
+      "embodiment": "kuka_sharpa",
+      "robot": "multi_iiwa7_with_sharpa",
+      "training_starts": 57400,
+      "norm_windows": 57400,
+      "masked_slots": [],
+      "active_dimensions": 58
+    },
+    {
+      "task_ids": [
+        "42"
+      ],
+      "task": "42_trash_disposal",
+      "embodiment": "ur5_rh56dfx",
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "training_starts": 57066,
+      "norm_windows": 57066,
+      "masked_slots": [],
+      "active_dimensions": 30
+    },
+    {
+      "task_ids": [
+        "43"
+      ],
+      "task": "43_fridge_fruit_shelf_sorting",
+      "embodiment": "ur5_shadow",
+      "robot": "multi_ur5_shadow_hand_with_flange",
+      "training_starts": 99536,
+      "norm_windows": 99536,
+      "masked_slots": [],
+      "active_dimensions": 62
+    },
+    {
+      "task_ids": [
+        "44"
+      ],
+      "task": "44_microwave_bowl_loading",
+      "embodiment": "ur5_schunk",
+      "robot": "multi_ur5_schunk_hand_with_flange",
+      "training_starts": 71426,
+      "norm_windows": 71426,
+      "masked_slots": [
+        26
+      ],
+      "active_dimensions": 35
+    },
+    {
+      "task_ids": [
+        "51"
+      ],
+      "task": "51_toilet_lid_cleaner_pour",
+      "embodiment": "xarm_leap",
+      "robot": "multi_xarm7_with_leap",
+      "training_starts": 68612,
+      "norm_windows": 68612,
+      "masked_slots": [
+        10,
+        11,
+        12
+      ],
+      "active_dimensions": 41
+    },
+    {
+      "task_ids": [
+        "62"
+      ],
+      "task": "62_shoebox_accessory_pack",
+      "embodiment": "xarm_leap",
+      "robot": "multi_xarm7_with_leap",
+      "training_starts": 73978,
+      "norm_windows": 73978,
+      "masked_slots": [
+        10,
+        11
+      ],
+      "active_dimensions": 42
+    },
+    {
+      "task_ids": [
+        "64"
+      ],
+      "task": "64_sports_ball_cup_sort",
+      "embodiment": "panda_allegro",
+      "robot": "multi_panda_with_allegro",
+      "training_starts": 56762,
+      "norm_windows": 56762,
+      "masked_slots": [],
+      "active_dimensions": 36
+    },
+    {
+      "task_ids": [
+        "67"
+      ],
+      "task": "67_faucet_cup_water_fill",
+      "embodiment": "rm65_revo2",
+      "robot": "multi_rm_65_with_revo2",
+      "training_starts": 72842,
+      "norm_windows": 72842,
+      "masked_slots": [],
+      "active_dimensions": 30
+    },
+    {
+      "task_ids": [
+        "73"
+      ],
+      "task": "73_jigsaw_puzzle_assembly",
+      "embodiment": "kuka_sharpa",
+      "robot": "multi_iiwa7_with_sharpa",
+      "training_starts": 83014,
+      "norm_windows": 83014,
+      "masked_slots": [
+        25,
+        28
+      ],
+      "active_dimensions": 56
+    },
+    {
+      "task_ids": [
+        "76"
+      ],
+      "task": "76_soup_serving",
+      "embodiment": "ur5_shadow",
+      "robot": "multi_ur5_shadow_hand_with_flange",
+      "training_starts": 69580,
+      "norm_windows": 69580,
+      "masked_slots": [],
+      "active_dimensions": 62
+    },
+    {
+      "task_ids": [
+        "80"
+      ],
+      "task": "80_gaming_desk_setup",
+      "embodiment": "jaka_dexhand021",
+      "robot": "multi_jaka_zu7_dexhand021_with_flange",
+      "training_starts": 39570,
+      "norm_windows": 39570,
+      "masked_slots": [
+        18,
+        47
+      ],
+      "active_dimensions": 56
+    }
+  ]
+}

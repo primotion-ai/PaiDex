@@ -1,0 +1,24 @@
+{
+  "wrist_speed": 2.0,
+  "relative_joint_speed": 2.0,
+  "wrist_acceleration": 60.0,
+  "relative_joint_acceleration": 120.0,
+  "angular_speed": 20.0,
+  "bone_change": 0.4054651081081644,
+  "maximum_window_displacement_m": 0.6,
+  "head_speed": 1.5,
+  "maximum_head_position_m": 50.0,
+  "maximum_bone_length_m": 0.14,
+  "bone_reference_multiplier": 2.0,
+  "minimum_palm_length_m": 0.015,
+  "minimum_palm_width_m": 0.01,
+  "minimum_frame_conditioning": 0.5,
+  "maximum_hand_radius_m": 0.35,
+  "maximum_inter_wrist_distance_m": 2.0,
+  "stationary_head": {
+    "maximum_translation_m": 0.03,
+    "maximum_rotation_degrees": 5.0,
+    "maximum_linear_speed_m_s": 0.25,
+    "maximum_angular_speed_degrees_s": 60.0
+  }
+}

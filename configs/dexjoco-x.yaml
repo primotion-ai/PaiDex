@@ -1,0 +1,35 @@
+stage: posttrain
+benchmark: dexjoco-x
+initial_checkpoint: weights/4b
+output: runs/dexjoco-x
+data:
+  data_root: datasets/dexjoco-x
+  image_size: 256
+  views:
+  - front
+  - wrist_right
+  - wrist_left
+  state_dim: 62
+  action_dim: 62
+  horizon: 32
+  cache: datasets/cache/dexjoco-x
+training:
+  max_steps: 60000
+  sampling_strategy: hand_task_groups
+  seed: 42
+  learning_rate: 5.0e-05
+  min_learning_rate: 5.0e-07
+  weight_decay: 0.01
+  adam_betas:
+  - 0.9
+  - 0.95
+  clip_grad_norm: 1.0
+  num_workers: 8
+  prefetch_factor: 2
+  flow_repeats: 1
+  flow_parallel_samples: 1
+  find_unused_parameters: true
+inference:
+  checkpoint: weights/dexjoco-x
+  flow_steps: 5
+  replan: 16

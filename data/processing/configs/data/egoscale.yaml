@@ -1,0 +1,39 @@
+root: datasets/egoscale
+output: runs/processed
+image_fps: 5
+action_frame_basis: source
+action_frames: 32
+context_before: 4
+context_after: 0
+action_fields:
+- left_hand/world_tracks
+- right_hand/world_tracks
+validity_fields:
+  left_hand/world_tracks: left_hand/mano/valid
+  right_hand/world_tracks: right_hand/mano/valid
+video_keys:
+- base_0_camera/rgb/image
+- base_1_camera/rgb/image
+min_views: 2
+image_size: 448
+jpeg_quality: 95
+val_fraction: 0.05
+seed: 42
+stats_rows_per_episode: 32
+stats_max_rows: 100000
+representation: bimanual_fixed_wrist_delta_v1
+image_format: png
+include_head_pose: true
+image_resize_mode: short_edge
+roots:
+- datasets/egoscale
+decode_backend: cpu
+decode_threads: 2
+png_encoder: imagecodecs
+png_threads: 1
+png_compression: 1
+png_strategy: 3
+png_filter: 16
+min_free_bytes: 0
+allow_missing_subtask: true
+preprocessing_revision: 3

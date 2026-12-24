@@ -1,0 +1,5 @@
+torch>=2.1
+numpy>=1.23
+pyarrow
+vector-quantize-pytorch==1.34.1
+PyYAML>=6.0

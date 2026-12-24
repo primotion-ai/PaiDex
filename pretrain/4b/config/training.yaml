@@ -1,0 +1,109 @@
+seed: 42
+gradient_accumulation: 1
+learning_rate: 1.25e-06
+backbone_learning_rate: 1.25e-06
+action_learning_rate: 1.25e-05
+discrete_learning_rate: 1.25e-06
+flow_repeats: 1
+checkpoint_flow_repeats: false
+weight_decay: 0.01
+clip_grad_norm: 1.0
+mixed_precision: bf16
+num_workers: 8
+validation_loss_enabled: false
+loss_weights:
+  action: 1.0
+  subtask: 0.0
+  discrete: 0.01
+action_group_loss_weights:
+  xyz: 1.0
+  rotation: 1.0
+  joint: 1.0
+subtask_dropout: 0.0
+checkpoint_steps: []
+eval_steps: []
+fp32_optimizer_parameters: true
+gradient_checkpointing: true
+profile_steps: 0
+profile_trace_steps: []
+gradient_diagnostics: false
+compile_mot_layers: true
+fast_zero1_norm: true
+validate_fast_norm_steps: 2
+pin_memory: true
+flow_parallel_samples: 1
+timing_every: 1
+deepspeed_config: deepspeed.json
+fla_conv_warmup:
+  enabled: true
+  max_tokens: 1024
+  l2norm: true
+  mode: targeted
+  token_lengths:
+  - 320
+  - 336
+  - 352
+  - 368
+  - 384
+gc_freeze_after_init: true
+gc_freeze_after_warmup_steps: 10
+action_min_learning_rate: 1.25e-07
+compute_discrete_loss: false
+compute_subtask_loss: false
+open_loop_validation:
+  enabled: false
+subtask_validation:
+  enabled: false
+backbone_min_learning_rate: 1.25e-07
+freeze_backbone: false
+projector_learning_rate: 1.25e-06
+projector_min_learning_rate: 1.25e-07
+save_checkpoints: true
+activation_offload: none
+persistent_validation_workers: true
+train_drop_last: true
+vision_learning_rate: 1.25e-06
+vision_min_learning_rate: 1.25e-07
+paired_exact_one_epoch: false
+hand126_rvq_enabled: false
+joint58_rvq_enabled: true
+qwen_num_hidden_layers: 32
+qwen_checkpoint_text_layers:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+qwen_checkpoint_vision_layers: []
+adam_betas:
+- 0.9
+- 0.95
+flow_time_distribution: pi05
+data_order: packed_sequential

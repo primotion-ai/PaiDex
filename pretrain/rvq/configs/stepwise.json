@@ -1,0 +1,40 @@
+{
+  "dataset_root": "datasets/video32_full",
+  "allowed_storage_root": "datasets",
+  "train_manifest": "datasets/video32_full/manifests/train.jsonl",
+  "normalization": "pretrain/rvq/normalization/normalization.json",
+  "sources": [
+    "egoscale",
+    "egostand",
+    "human"
+  ],
+  "codec_output": "runs/rvq",
+  "formal_launch_enabled": true,
+  "action_mode": "relative_wrist_t0",
+  "token_layout": "time_part_level",
+  "num_code_tokens": 128,
+  "temporal_alignment": "consecutive_group_contextual_mean",
+  "reference": "observed state at t0; not future action[0]",
+  "branch_names": [
+    "left_wrist",
+    "left_fingers",
+    "right_wrist",
+    "right_fingers"
+  ],
+  "branch_dims": [
+    9,
+    20,
+    9,
+    20
+  ],
+  "rvq_levels_per_branch": 4,
+  "total_codebooks": 16,
+  "compression_ratio": 4,
+  "validation_sources": [
+    "egodex"
+  ],
+  "training_recipe": "multisource",
+  "normalization_scope": "relative observation-t0 wrist XYZ/rotation6d; absolute finger joints and state",
+  "normalization_recipe": "wrist_stepwise_p99_clip2_finger_quantile_clip1_state_rotation_identity",
+  "input_sha256": {}
+}

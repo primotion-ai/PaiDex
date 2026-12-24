@@ -1,0 +1,2 @@
+stage: rvq
+recipe: pretrain/rvq/configs/stepwise.json

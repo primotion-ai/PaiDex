@@ -1,0 +1,14 @@
+Paidex Pretrain
+
+The MoT action expert in src/paidex_pretrain/models/mot.py adapts the
+architecture in Xiaomi-Robotics-1/xr1/mibot/models/VLA/XR1.py.
+Original copyright: Copyright (C) 2026 Xiaomi Corporation.
+Upstream: https://github.com/XiaomiRobotics/Xiaomi-Robotics-1
+License: Apache License 2.0 (see LICENSE).
+
+Changes: independent implementation, configurable dimensions/layers,
+learned Qwen3.5 layer-memory bridge, padding-aware attention, dtype-agnostic
+time embeddings, masked three-objective training and EgoScale ingestion.
+
+Native Qwen3.5 implementation is provided by the separately installed
+Hugging Face Transformers package, under its own Apache-2.0 license.

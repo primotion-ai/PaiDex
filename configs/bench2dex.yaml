@@ -1,0 +1,63 @@
+stage: posttrain
+benchmark: bench2dex
+initial_checkpoint: weights/4b
+output: runs/bench2dex
+data:
+  data_root: datasets/bench2dex
+  image_size: 256
+  views:
+  - cam_stereo_left
+  - cam_wrist_left
+  - cam_wrist_right
+  state_dim: 62
+  action_dim: 67
+  horizon: 32
+training:
+  max_steps: 30000
+  sampling_strategy: balanced_openings
+  seed: 42
+  learning_rate: 2.0e-05
+  min_learning_rate: 2.0e-07
+  weight_decay: 0.01
+  adam_betas:
+  - 0.9
+  - 0.95
+  clip_grad_norm: 1.0
+  num_workers: 8
+  prefetch_factor: 2
+  flow_repeats: 8
+  flow_parallel_samples: 4
+  find_unused_parameters: true
+  expert_gc: true
+  llm_checkpointing: true
+inference:
+  checkpoint: weights/bench2dex
+  flow_steps: 10
+  replan: task_schedule
+  task_schedule:
+    '03': [1, 2, 4, 16]
+    '06': [1, 2, 4, 16]
+    '07': [1, 2, 4, 16]
+    '08': [1, 2, 4, 16]
+    '09': [1, 2, 4, 16]
+    '12': [1, 2, 4, 16]
+    '21': [1, 2, 4, 16]
+    '22': [24]
+    '24': [1, 2, 4, 16]
+    '26': [16]
+    '27': [1, 2, 4, 16]
+    '32': [8]
+    '34': [1, 2, 4, 16]
+    '42': [1, 2, 4, 16]
+    '43': [1, 2, 4, 16]
+    '44': [1, 2, 4, 16]
+    '51': [1, 2, 4, 16]
+    '60': [1, 2, 4, 16]
+    '61': [1, 2, 4, 16]
+    '62': [1, 2, 4, 16]
+    '64': [1, 2, 4, 16]
+    '67': [1, 2, 4, 16]
+    '73': [1, 2, 4, 16]
+    '76': [1, 2, 4, 16]
+    '79': [32]
+    '80': [32]

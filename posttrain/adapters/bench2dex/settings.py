@@ -1,0 +1,4 @@
+IMAGE = 256
+GRID = IMAGE // 16
+VISUAL = 3 * (GRID // 2)**2
+OPENING = 8
