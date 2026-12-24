@@ -5,7 +5,7 @@
 **Dense Interaction Caption is All You Need**
 
 [![Project Page](https://img.shields.io/badge/Project_Page-blue)](https://primotion-ai.github.io/Paidex/)
-![Hugging Face](https://img.shields.io/badge/🤗_Hugging_Face-Coming_Soon-yellow)
+[![Hugging Face](https://img.shields.io/badge/🤗_Hugging_Face-Checkpoints-yellow)][hf]
 
 [Data & Relabeling](data/README.md) · [Pre-Training](pretrain/README.md) · [Post-Training](posttrain/README.md) · [Evaluation](posttrain/README.md#evaluation-guide)
 
@@ -21,7 +21,7 @@
 
 ## 📅 Updates
 
-- Code is available for all three model sizes and benchmarks. Checkpoints will follow on Hugging Face.
+- The [Hugging Face repository][hf] includes the code, all three base models, the RVQ tokenizer, and checkpoints for all three benchmarks.
 
 ---
 
@@ -40,9 +40,9 @@ Each benchmark uses a dedicated checkpoint and configuration with the same infer
 
 | Benchmark | Checkpoint | Evaluation Guide |
 | :--- | :--- | :--- |
-| HandsOn | Paidex-HandsOn | [HandsOn](posttrain/README.md#handson) |
-| DexJoCo-X | Paidex-DexJoCo-X | [DexJoCo-X](posttrain/README.md#dexjoco-x) |
-| Bench2Dex | Paidex-Bench2Dex | [Bench2Dex](posttrain/README.md#bench2dex) |
+| HandsOn | [Paidex-HandsOn](https://huggingface.co/lsy2021/Paidex/tree/main/weights/handson) | [HandsOn](posttrain/README.md#handson) |
+| DexJoCo-X | [Paidex-DexJoCo-X](https://huggingface.co/lsy2021/Paidex/tree/main/weights/dexjoco-x) | [DexJoCo-X](posttrain/README.md#dexjoco-x) |
+| Bench2Dex | [Paidex-Bench2Dex](https://huggingface.co/lsy2021/Paidex/tree/main/weights/bench2dex) | [Bench2Dex](posttrain/README.md#bench2dex) |
 
 ## 🛠️ Getting Started
 
@@ -69,10 +69,10 @@ python -m pip check
 
 | Model | Checkpoint | Guide |
 | :--- | :--- | :--- |
-| Paidex-2B | `weights/2b/` | [Pre-training](pretrain/README.md#load-checkpoint) |
-| Paidex-4B | `weights/4b/` | [Pre-training](pretrain/README.md#load-checkpoint) |
-| Paidex-9B | `weights/9b/` | [Pre-training](pretrain/README.md#load-checkpoint) |
-| Paidex-RVQ | `weights/rvq/` | [Action tokenizer](pretrain/README.md#rvq) |
+| Paidex-2B | [`weights/2b/`](https://huggingface.co/lsy2021/Paidex/tree/main/weights/2b) | [Pre-training](pretrain/README.md#load-checkpoint) |
+| Paidex-4B | [`weights/4b/`](https://huggingface.co/lsy2021/Paidex/tree/main/weights/4b) | [Pre-training](pretrain/README.md#load-checkpoint) |
+| Paidex-9B | [`weights/9b/`](https://huggingface.co/lsy2021/Paidex/tree/main/weights/9b) | [Pre-training](pretrain/README.md#load-checkpoint) |
+| Paidex-RVQ | [`weights/rvq/`](https://huggingface.co/lsy2021/Paidex/tree/main/weights/rvq) | [Action tokenizer](pretrain/README.md#rvq) |
 
 Place each `model.safetensors` in its model directory. Benchmark checkpoints go in `weights/handson/`, `weights/dexjoco-x/`, and `weights/bench2dex/`. Run `python tools/verify_weights.py weights --sha256` to verify the full set.
 
@@ -92,3 +92,5 @@ Set `PAIDEX_NODES`, `PAIDEX_GPUS_PER_NODE`, and `PAIDEX_BATCH_SIZE` to control t
 ## 📄 License
 
 See [Third-party notices](THIRD_PARTY.md) for the licenses that apply to bundled components.
+
+[hf]: https://huggingface.co/lsy2021/Paidex
