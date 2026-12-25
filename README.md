@@ -1,15 +1,13 @@
-<div align="center">
+<p align="center">
+  <a href="https://primotion-ai.github.io/Paidex/"><img src="docs/assets/figures/paidex-banner.svg" width="100%" alt="Paidex — Dense Interaction Caption is All You Need · Primotion"></a>
+</p>
 
-# Paidex
-
-**Dense Interaction Caption is All You Need**
-
-[![Project Page](https://img.shields.io/badge/Project_Page-blue)](https://primotion-ai.github.io/Paidex/)
-[![Hugging Face](https://img.shields.io/badge/🤗_Hugging_Face-Checkpoints-yellow)][hf]
-
-[Data & Relabeling](data/README.md) · [Pre-Training](pretrain/README.md) · [Post-Training](posttrain/README.md) · [Evaluation](posttrain/README.md#evaluation-guide)
-
-</div>
+<p align="center">
+  <a href="https://primotion-ai.github.io/Paidex/Paidex.pdf"><img src="docs/assets/figures/readme-paper.svg" alt="Paper"></a>
+  <a href="https://primotion-ai.github.io/Paidex/"><img src="docs/assets/figures/readme-project.svg" alt="Project Page"></a>
+  <a href="https://huggingface.co/lsy2021/Paidex"><img src="docs/assets/figures/readme-models.svg" alt="Hugging Face"></a>
+  <a href="THIRD_PARTY.md"><img src="docs/assets/figures/readme-licenses.svg" alt="Licenses"></a>
+</p>
 
 ---
 
@@ -19,7 +17,7 @@
 
 **Dense interaction captions** describe the scene, what each hand is doing, and the goal of each action. Aligning these captions with motion helps Paidex distinguish different actions in the same scene and recognize similar skills across scenes.
 
-## 📅 Updates
+## 📣 Updates
 
 - The [Hugging Face repository][hf] includes the code, all three base models, the RVQ tokenizer, and checkpoints for all three benchmarks.
 
@@ -44,7 +42,7 @@ Each benchmark uses a dedicated checkpoint and configuration with the same infer
 | DexJoCo-X | [Paidex-DexJoCo-X](https://huggingface.co/lsy2021/Paidex/tree/main/weights/dexjoco-x) | [DexJoCo-X](posttrain/README.md#dexjoco-x) |
 | Bench2Dex | [Paidex-Bench2Dex](https://huggingface.co/lsy2021/Paidex/tree/main/weights/bench2dex) | [Bench2Dex](posttrain/README.md#bench2dex) |
 
-## 🛠️ Getting Started
+## 🚀 Getting Started
 
 | Stage | What you can do | Guide |
 | :--- | :--- | :--- |
@@ -80,16 +78,21 @@ Place each `model.safetensors` in its model directory. Benchmark checkpoints go 
 
 Set `PAIDEX_NODES`, `PAIDEX_GPUS_PER_NODE`, and `PAIDEX_BATCH_SIZE` to control the number of nodes, GPUs per node, and batch size per process. Pre-training and RVQ training require `--max-steps N` or `PAIDEX_MAX_STEPS`. Post-training uses the [benchmark defaults](posttrain/README.md#training) unless overridden. The command-line option takes precedence.
 
-## 📚 Citation
+## 📕 Citation
 
 ```bibtex
-@misc{paidex,
-  title  = {Dense Interaction Caption is All You Need},
-  author = {{Primotion Team}}
+@techreport{liang2026paidex,
+  title       = {{Paidex}: Dense Interaction Caption is All You Need},
+  author      = {Liang, Shiyi and Meng, Xinpan and Lin, Tong and He, Haisen and Bai, Yifan and
+                 Liu, Zihao and Lang, Siyi and Kang, Zhijie and
+                 Chang, Xinyuan and Ma, Zhiheng},
+  institution = {Primotion},
+  year        = {2026},
+  url         = {https://primotion-ai.github.io/Paidex/}
 }
 ```
 
-## 📄 License
+## 📜 License
 
 See [Third-party notices](THIRD_PARTY.md) for the licenses that apply to bundled components.
 
