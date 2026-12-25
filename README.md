@@ -21,6 +21,13 @@
 
 - The [Hugging Face repository][hf] includes the code, all three base models, the RVQ tokenizer, and checkpoints for all three benchmarks.
 
+## 📋 To-Do List
+
+- [x] Release the [pre-training code](pretrain/README.md)
+- [x] Release the [post-training code](posttrain/README.md)
+- [x] Release the [model weights](https://huggingface.co/lsy2021/Paidex/tree/main/weights)
+- [ ] Release the reinforcement learning (RL) code for real robots
+
 ---
 
 ## 🏆 Benchmark
