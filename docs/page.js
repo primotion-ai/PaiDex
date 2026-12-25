@@ -391,7 +391,7 @@ function trialStats(f, study) {
     '</dl><table class="score-part" hidden aria-label="Success at each stage"><thead><tr>' +
     '<th scope="col">Stage</th><th scope="col">π₀.₅</th><th scope="col">SFT</th><th scope="col">RL</th>' +
     '</tr></thead><tbody>'+rows+'</tbody></table>' +
-    '<div class="metric-source">10 trials per policy <a href="Paidex.pdf#page=17" target="_blank" rel="noopener">Table 14 ↗</a></div></div>';
+    '<div class="metric-source">10 trials per policy <a href="Paidex.pdf#page=16" target="_blank" rel="noopener">Table 14 ↗</a></div></div>';
 }
 
 function recordingPanel(f, v) {

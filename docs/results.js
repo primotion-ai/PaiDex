@@ -24,7 +24,7 @@
       baseline: "π₀.₅",
       summary: "Paidex RL",
       table: 14,
-      page: 17,
+      page: 16,
       intro:
         "Paidex RL averaged 66.7% success versus 10.0% for π₀.₅, a 56.7 percentage point gap. The table also shows the gain from reinforcement learning over Paidex SFT.",
       columns: ["Task", "π₀.₅", "Paidex SFT", "Paidex RL", "RL − SFT (pp)"],
@@ -43,7 +43,7 @@
       extra: {
         label: "Demonstration budget",
         table: 13,
-        page: 16,
+        page: 15,
         intro:
           "With ten demonstrations per task, Paidex outperformed π₀.₅ trained with fifty on every task.",
         columns: ["Task", "π₀.₅ · 10", "Paidex · 10", "π₀.₅ · 50", "Paidex · 50"],
@@ -69,7 +69,7 @@
       baseline: "TouchWAM-preview",
       summary: "Paidex",
       table: 16,
-      page: 18,
+      page: 17,
       source: "https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/leaderboard.md",
       label: "Task categories",
       intro:
@@ -95,7 +95,7 @@
       baseline: "Being-H0.5 · FAAS",
       summary: "Paidex",
       table: 17,
-      page: 18,
+      page: 17,
       source: "https://github.com/dexjoco-x/DexJoCo-X-public/issues/2#issuecomment-6791780058",
       label: "Policy comparison",
       intro:
@@ -112,7 +112,7 @@
       extra: {
         label: "By hand",
         table: 18,
-        page: 19,
+        page: 18,
         intro:
           "Paidex has the highest mean on all seven hands for single-arm tasks and six of seven for bimanual tasks. FAAS leads on bimanual tasks with LEAP.",
         columns: [
@@ -144,7 +144,7 @@
       baseline: "DexMan",
       summary: "Paidex",
       table: 19,
-      page: 19,
+      page: 18,
       source: "https://bench2dex.github.io/Bench2Dex-Leaderboard/",
       label: "By condition",
       intro:
@@ -166,7 +166,7 @@
       extra: {
         label: "By embodiment",
         table: 20,
-        page: 20,
+        page: 19,
         intro:
           "The same checkpoint runs on all twelve combinations. The tasks assigned to each combination differ, so these rates reflect both task difficulty and robot design.",
         columns: ["Arm", "Hand", "DexMan", "Paidex"],
@@ -197,7 +197,7 @@
     }))
   );
   const byStage = {
-    label: "By stage", table:14, page:17,
+    label: "By stage", table:14, page:16,
     intro:"Reinforcement learning improves 11 of 15 stage success rates. Both versions pack the cup in 60% of trials. The gain comes at the last step, closing the bag.",
     columns:["Task","Stage","π₀.₅","SFT","RL","Gain (pp)"],
     rows:breakdown.map(({name,stage,values}) => {

@@ -38,7 +38,7 @@
     <script defer src="assets/recordings.js"></script>
     <script defer src="assets/moments.js?v=1440p-7"></script>
     <script defer src="closeup.js"></script>
-    <script defer src="page.js?v=1440p-7"></script>
+    <script defer src="page.js?v=paper23"></script>
     <link rel="stylesheet" href="evidence.css"/>
     <script defer src="assets/scaling.js"></script>
     <script defer src="evidence.js"></script>
@@ -50,7 +50,7 @@
     <link rel="stylesheet" href="film.css" />
     <script defer src="film.js"></script>
     <script defer src="trials.js"></script>
-    <script defer src="results.js"></script>
+    <script defer src="results.js?v=paper23"></script>
     <link rel="stylesheet" href="packing.css" />
     <script defer src="packing.js"></script>
     <link rel="stylesheet" href="benchmark.css" />
@@ -954,7 +954,7 @@
               contains 1,000 instruction pairs on EgoDex, split evenly between hand and target selection.
               With dense prompts, Paidex passes <strong>55.34%</strong> of hand pairs and
               <strong>25.57%</strong> of target pairs. TouchWAM-Pretrain reaches 21.88% and 2.68%, respectively.
-              <a class="reference-paper" href="Paidex.pdf#page=11" target="_blank" rel="noopener">Table 5 ↗</a>
+              <a class="reference-paper" href="Paidex.pdf#page=10" target="_blank" rel="noopener">Table 5 ↗</a>
             </p>
             <div id="benchmark" role="region" aria-label="Paidex instruction benchmark">
               <div class="bm-title">
@@ -1073,7 +1073,7 @@
               <div id="caption-results" aria-live="polite"></div>
               <p class="note">
                 Paired pass rates (%) averaged over four matched seeds.
-                <a href="Paidex.pdf#page=12" target="_blank" rel="noopener"
+                <a href="Paidex.pdf#page=11" target="_blank" rel="noopener"
                   >Table 6 in the paper ↗</a
                 >
               </p>
@@ -1125,7 +1125,7 @@
               <p class="note">
                 The example uses the original prompt fields from one observation.
                 The rates aggregate the full paired test across prompts and scenes.
-                <a href="Paidex.pdf#page=12" target="_blank" rel="noopener">Table 7 in the paper ↗</a>
+                <a href="Paidex.pdf#page=11" target="_blank" rel="noopener">Table 7 in the paper ↗</a>
               </p>
             </details>
             <h3 id="scaling">Scaling data and model capacity</h3>
@@ -1188,7 +1188,7 @@
                   <img loading="lazy" src="assets/figures/packing-ball.jpg" width="1851" height="912" alt="Episode 16. Gold circles highlight the small pale ball between the gray ball and the box. Times are in seconds for AR and policy queries for AE." />
                 </a>
               </div>
-              <div class="pack-foot"><span>50 trials per Paidex policy · None condition · Published π₀.₅ reference</span><a href="Paidex.pdf#page=14" target="_blank" rel="noopener">Table 11 &amp; Fig. 12 ↗</a></div>
+              <div class="pack-foot"><span>50 trials per Paidex policy · None condition · Published π₀.₅ reference</span><a href="Paidex.pdf#page=13" target="_blank" rel="noopener">Table 11 &amp; Fig. 12 ↗</a></div>
             </div>
             <p><strong>Why does the small ball matter?</strong> In episode 16, Paidex-AR places the orange ball in the box but misses the smaller pale ball circled in gold. Its smaller diameter leaves less room for error as the fingers close. Paidex-AR completes one of four stages. Paidex-AE completes all four in the same scene.</p>
             <p>The continuous expert performs better in this setup. Training duration (1,250 steps for AR versus 30,000 for AE) and task coverage also differ, so the gap cannot be attributed to action representation alone.</p>
