@@ -28,7 +28,7 @@
 .feature-cap #strips {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
   padding: 3px;
 }
@@ -638,6 +638,8 @@
 .feature .film-bar strong{font-size:15px;line-height:1.12}
 .feature #seek{bottom:-17px}
 .feature #source-trial{pointer-events:auto;color:#fff5e9;margin-left:auto;white-space:nowrap;font:550 13px/1.2 var(--sans);padding:9px 4px}
+.feature #source-trial[hidden]{display:none}
+.feature #source-trial[hidden] + #open-main{margin-left:auto}
 .feature #source-trial:hover{text-decoration:underline}
 .feature .film-bar>.icon{margin-left:0}
 .feature .cinema:fullscreen{display:flex;align-items:center;background:#191716}

@@ -1,4 +1,11 @@
 const trialMoments = {
+  "peel": {
+    "src": "assets/moments/cucumber-1440p.mp4",
+    "cover": "assets/moments/cucumber-1440p.jpg",
+    "length": 13,
+    "frames": 390,
+    "clipOnly": true
+  },
   "cap": {
     "src": "assets/moments/pen-capping-1440p.mp4",
     "offset": 26,

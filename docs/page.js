@@ -297,7 +297,15 @@ executionNotes.seal = {
 function time(t) {
   return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(Math.floor(t % 60)).padStart(2, "0");
 }
-const featured = ["pack","cap","plug","lift","hang","uncap"].map(key => footage.find(f=>f.key===key));
+const featuredTrials = ["pack","cap","plug","lift","hang","uncap"].map(key => footage.find(f=>f.key===key));
+// The extra highlight has no continuous trial or benchmark entry.
+const featured = [...featuredTrials];
+featured.splice(2, 0, {
+  key: "peel",
+  name: "Cucumber peeling",
+  description: "One hand holds the cucumber steady while the other makes three passes with a peeler.",
+  poster: trialMoments.peel.cover
+});
 function preview(f) {
   const moment = trialMoments[f.key];
   if (moment) return {src:moment.src, start:0, duration:moment.length, offset:moment.offset};
@@ -518,6 +526,7 @@ function sync() {
 function chooseMovie(i) {
   current = (i + featured.length) % featured.length;
   const f = featured[current];
+  $("#source-trial").hidden = !!trialMoments[f.key].clipOnly;
   $("#source-trial").title = "Watch the continuous recording at this moment";
   movie.pause();
   movie.poster = trialMoments[f.key].cover || f.poster;
@@ -526,7 +535,7 @@ function chooseMovie(i) {
   if (slice.start) movie.currentTime = slice.start;
   movie.setAttribute("aria-label", f.description);
   $("#main-name").textContent = f.name;
-  $("#main-count").textContent = "0" + (current + 1) + " / 06";
+  $("#main-count").textContent = "0" + (current + 1) + " / " + String(featured.length).padStart(2, "0");
   $("#main-clock").textContent =
     "00:00 / " + time(Math.round(slice.duration));
   seek.value = 0;
@@ -573,7 +582,8 @@ const playIfVisible = () => {
 };
 new IntersectionObserver(
   (entries) => {
-    visible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.15;
+    const latest = entries.at(-1);
+    visible = latest.isIntersecting && latest.intersectionRatio >= 0.15;
     playIfVisible();
   },
   { threshold: 0.15 },
@@ -676,7 +686,7 @@ function openViewer(title) {
 }
 let playlist = footage;
 function showFilm(idx, fromHero = false, start = 0) {
-  if (!viewer.open) playlist = fromHero ? featured : filtered();
+  if (!viewer.open) playlist = fromHero ? featuredTrials : filtered();
   currentModal = idx;
   const f = footage[idx];
   openViewer(f.name);
@@ -721,32 +731,50 @@ function stepModal(dir) {
   $(dir === 1 ? ".next-view" : ".prev-view").focus();
 }
 function sourceTrial(){
+  if (trialMoments[featured[current].key].clipOnly) return;
   if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
   const f = featured[current], cut = trialMoments[f.key].cuts.findLast(row=>row[0]<=movie.currentTime);
   const sourceTime = cut[1]+(movie.currentTime-cut[0])*cut[2];
   showFilm(footage.indexOf(f),true,Math.min(recordedTrials[f.key].duration-.05,sourceTime));
 }
 $("#source-trial").onclick = sourceTrial;
+function expandFallback() {
+  const f = featured[current];
+  if (!trialMoments[f.key].clipOnly) return sourceTrial();
+  openViewer(f.name);
+  viewVideo = document.createElement("video");
+  viewVideo.controls = viewVideo.playsInline = viewVideo.muted = true;
+  viewVideo.dataset.highlight = f.key;
+  viewVideo.src = trialMoments[f.key].src;
+  viewVideo.currentTime = movie.currentTime;
+  viewVideo.setAttribute("aria-label", f.description);
+  viewBody.append(viewVideo);
+  tryPlay(viewVideo);
+}
 $("#open-main").onclick = async () => {
   try {
     if(document.fullscreenElement) await document.exitFullscreen();
     else if(movie.parentElement.requestFullscreen) await movie.parentElement.requestFullscreen();
     else if(movie.webkitEnterFullscreen) movie.webkitEnterFullscreen();
-    else sourceTrial();
-  } catch {sourceTrial();}
+    else expandFallback();
+  } catch {expandFallback();}
 };
 $("#close-view").onclick = () => viewer.close();
 viewer.addEventListener("click", (e) => {
   if (e.target === viewer) viewer.close();
 });
 viewer.addEventListener("keydown", (e) => {
-  if (!viewVideo || e.target.matches("video,select,input")) return;
+  if (!viewVideo || !$(".next-view", viewFooter) || e.target.matches("video,select,input")) return;
   if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
     e.preventDefault();
     stepModal(e.key === "ArrowLeft" ? -1 : 1);
   }
 });
 viewer.addEventListener("close", () => {
+  if (viewVideo?.dataset.highlight === featured[current].key && viewVideo.readyState) {
+    if (viewVideo.ended && wasPlaying) chooseMovie(current + 1);
+    else movie.currentTime = viewVideo.currentTime;
+  }
   if (viewVideo) {
     viewVideo.releaseShot?.();
     viewVideo.pause();
