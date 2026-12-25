@@ -26,6 +26,7 @@
 - [x] Release the [pre-training code](pretrain/README.md)
 - [x] Release the [post-training code](posttrain/README.md)
 - [x] Release the [model weights](https://huggingface.co/lsy2021/Paidex/tree/main/weights)
+- [ ] Open-source the EgoDex evaluation benchmark
 - [ ] Release the reinforcement learning (RL) code for real robots
 
 ---
@@ -49,15 +50,19 @@ Each benchmark uses a dedicated checkpoint and configuration with the same infer
 | DexJoCo-X | [Paidex-DexJoCo-X](https://huggingface.co/lsy2021/Paidex/tree/main/weights/dexjoco-x) | [DexJoCo-X](posttrain/README.md#dexjoco-x) |
 | Bench2Dex | [Paidex-Bench2Dex](https://huggingface.co/lsy2021/Paidex/tree/main/weights/bench2dex) | [Bench2Dex](posttrain/README.md#bench2dex) |
 
+## 📊 Open-Loop Evaluation
+
+<!-- Dataset-level open-loop evaluation results will go here. -->
+
 ## 🚀 Getting Started
 
 | Stage | What you can do | Guide |
 | :--- | :--- | :--- |
-| Data preparation | Filter demonstrations and pack 32-frame action windows. | [Filter and pack](data/README.md#filter-and-pack) |
+| Data preparation | Filter demonstrations and pack 32-frame action windows. | [Hand representation](data/README.md#hand-representation) · [Filter and pack](data/README.md#filter-and-pack) |
 | Video relabeling | Use Qwen3.8-27B to caption the scene and each hand, then align captions with actions. | [Relabel videos](data/README.md#qwen-annotation) · [Align captions](data/README.md#align-and-sample) |
 | Action tokenization | Train or load the RVQ codebook for discrete actions. | [RVQ](pretrain/README.md#rvq) |
-| Pre-training | Train the 2B, 4B, or 9B model with discrete action prediction and continuous flow matching. | [Train](pretrain/README.md#training) · [Run inference](pretrain/README.md#inference) |
-| Post-training | Fine-tune Paidex-4B for a benchmark by selecting its YAML config. | [Fine-tune](posttrain/README.md#training) · [Evaluate](posttrain/README.md#evaluation-guide) |
+| Pre-training | Train the 2B, 4B, or 9B model with discrete action prediction and continuous flow matching. | [Add a dataset](pretrain/README.md#adding-a-dataset) · [Train](pretrain/README.md#training) · [Run inference](pretrain/README.md#inference) |
+| Post-training | Fine-tune Paidex-4B for a benchmark by selecting its YAML config. | [Adapt a hand](posttrain/README.md#hand-adaptation) · [Fine-tune](posttrain/README.md#training) · [Evaluate](posttrain/README.md#evaluation-guide) |
 
 ### Installation
 

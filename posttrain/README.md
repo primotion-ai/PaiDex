@@ -1,6 +1,6 @@
 # Paidex Post-Training
 
-[Paidex](../README.md) · [Checkpoints](README.md#load-checkpoint) · [Evaluation](README.md#evaluation-guide) · [Training](README.md#training)
+[Paidex](../README.md) · [Checkpoints](README.md#load-checkpoint) · [Evaluation](README.md#evaluation-guide) · [Hand Adaptation](#hand-adaptation) · [Training](README.md#training)
 
 All three benchmarks use the same training and inference commands. Choose a benchmark below, then run the commands from the repository root in the [main environment](../README.md#installation).
 
@@ -60,6 +60,26 @@ policy = Policy("configs/handson.yaml", device="cuda")
 plan = policy.predict(obs, episode_seed=seed, query_index=0)
 command = plan.command(0, obs["state"])
 ```
+
+## Hand Adaptation
+
+The pretrained model uses [9 wrist values and 20 finger angles per hand](../data/README.md#hand-representation). Each benchmark adapter maps its native state and commands to the policy.
+
+| Benchmark | Adaptation |
+| --- | --- |
+| [HandsOn](adapters/handson/handson_ae/encoding.py) | Reorder the hands and convert wrist rotation vectors to 6D rotations, keeping all 20 finger channels per hand. |
+| [Bench2Dex](adapters/bench2dex/geometry/codec.py) | Map robot joints to shared channels using each robot's joint order and signs. Apply task masks and restore fixed joints when decoding. |
+| [DexJoCo-X](adapters/dexjocox/native.py) | Initialize separate state and action MLPs for each hand design from the pretrained layers. Map observed joints and commanded actuators separately when their counts differ. |
+
+### Sharpa Wave with 22 Finger Channels
+
+Sharpa Wave uses 22 finger channels per hand. Keep the 9 wrist values and initialize the two extra finger channels by copying pretrained MLP weights. The [slot mapping](adapters/dexjocox/slots.py) lists the source Wuji channel for each Sharpa channel, using zero-based indices.
+
+```python
+sharpa_wave = [0, 1, 2, 1, 3] + list(range(4, 16)) + [16, 16, 17, 18, 19]
+```
+
+Wuji channels `1` and `16` each initialize two Sharpa channels. [The adapter](adapters/dexjocox/native.py) copies the corresponding input columns, output rows and output biases. Each copy trains independently. The two hands together use `2 × (9 + 22) = 62` policy values.
 
 ## Training
 

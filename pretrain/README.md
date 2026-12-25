@@ -1,6 +1,6 @@
 # Paidex Pre-Training
 
-[Paidex](../README.md) · [Checkpoints](README.md#load-checkpoint) · [Training](README.md#training) · [Inference](README.md#inference) · [RVQ](README.md#rvq)
+[Paidex](../README.md) · [Checkpoints](README.md#load-checkpoint) · [Add a Dataset](#adding-a-dataset) · [Training](README.md#training) · [Inference](README.md#inference) · [RVQ](README.md#rvq)
 
 Pre-train Paidex at three model sizes or train the RVQ action tokenizer separately.
 
@@ -21,6 +21,22 @@ SIZE=4b
 CFG="configs/pretrain-$SIZE.yaml"
 python -m posttrain.infer --config "$CFG" --checkpoint "weights/$SIZE" --device cuda --check
 ```
+
+## Adding a Dataset
+
+Paidex reads a shared Video32 index. Each sample pairs one 448 × 448 RGB image and a [58D hand state](../data/README.md#hand-representation) with the next 32 action frames, head poses and aligned captions.
+
+1. **Prepare the source.** For EgoScale, run the [extractor](../data/README.md#filter-and-pack). For another format, convert it to the same package layout or adapt [`convert()`](../data/pack.py) to produce the same sample fields and timestamps.
+2. **List the packages.** Add one line per retained package to `packages.jsonl`. Replace the example `folder` with the extractor's `output_directory`. For EgoScale, use the path before `/videos/` relative to the annotation root as `source_key`. It must match the caption database key.
+
+   ```json
+   {"bundle":"previous","folder":"runs/processed/packages/ab/<package-id>","source_key":"session_01/task_01"}
+   ```
+
+3. **Choose a bundle.** The [packer](../data/pack.py) reads `video32_bundles` from the [4B configuration](4b/config/data.yaml). Use `previous`, `remaining` or `egoscale_*` for EgoScale, `egostandard` for EgoStand and `human_*` for human video packages. For a new bundle, assign a unique name and an unused `pack_id_offset` that is a multiple of `2^40`. Keep the mapping consistent across [2B](2b/config/data.yaml), [4B](4b/config/data.yaml) and [9B](9b/config/data.yaml).
+4. **Build the index.** Sort packages by bundle offset. [Pack all sources](../data/README.md#filter-and-pack) into a fresh directory, then [align captions and sample](../data/README.md#align-and-sample). Set `data_root` in the selected model's `data.yaml` to that directory. The launcher reads `sampled/train.jsonl` and `sampled/packs.npy`. Use a fresh training output directory when the index changes.
+
+If you add a new EgoScale bundle, also register its offset index (`pack_id_offset >> 40`) in [the sampler](../data/sample.py) to retain at least one labeled sample per pack.
 
 ## Training
 
