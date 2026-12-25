@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="30" viewBox="0 0 120 30" role="img" aria-label="Licenses">
+  <title>Licenses</title>
+  <rect width="120" height="30" rx="6" fill="#ffcb60"/>
+  <path fill="#3b211b" d="M6 0H32V30H6Q0 30 0 24V6Q0 0 6 0"/>
+  <g transform="translate(6 5)" fill="none" stroke="#ffe4a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v15M5 18h10M3 5h14M4 5l-3 7h6L4 5Zm12 0-3 7h6l-3-7Z"/></g>
+  <text x="76.0" y="20" font-family="Verdana,Arial,sans-serif" font-size="14" font-weight="600" fill="#411d09" text-anchor="middle">Licenses</text>
+</svg>
