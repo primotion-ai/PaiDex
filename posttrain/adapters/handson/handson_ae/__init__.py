@@ -1,1 +1,1 @@
-"""Paidex post-training for RoboColiseum Season II dexmanip."""
+"""Paidex post-training for HandsOn."""

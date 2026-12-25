@@ -3,7 +3,7 @@ from pathlib import Path
 from accelerate import init_empty_weights
 from posttrain.factory import build_policy
 from posttrain.data.processor import build_processor
-from posttrain.dexmanip_inputs import DexQwenCollator
+from posttrain.dexjocox_inputs import DexJoCoXCollator
 from posttrain.adapters.dexjocox.native import install
 from safetensors.torch import load_file
 root=Path(__file__).resolve().parents[3]
@@ -44,4 +44,4 @@ def model(resume=None, *, device='cuda', initial=ck):
  for p in net.parameters():
   if p.requires_grad:p.data=p.data.float()
  return net
-def collator():return DexQwenCollator(build_processor(m),1024,3,256)
+def collator():return DexJoCoXCollator(build_processor(m),1024,3,256)

@@ -95,8 +95,8 @@ def build_policy(model_config, training_config):
 def build_optimizer(model, config):
     """Separate pretrained backbone and freshly initialized action parameters.
 
-    Qwen-RobotManip discloses the grouping principle, but not numerical rates.
-    Configuration values here are local choices, never claimed as paper values.
+    Each parameter group uses its configured learning rate or falls back
+    to the base learning rate.
     Legacy configurations keep their original single-group optimizer.
     """
     fallback = config['learning_rate']
