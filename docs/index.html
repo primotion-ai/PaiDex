@@ -51,6 +51,8 @@
     <script defer src="film.js"></script>
     <script defer src="trials.js"></script>
     <script defer src="results.js"></script>
+    <link rel="stylesheet" href="packing.css" />
+    <script defer src="packing.js"></script>
     <link rel="stylesheet" href="captions.css" />
     <script defer src="assets/interactions.js"></script>
     <script defer src="assets/bookmarks.js"></script>
@@ -1172,6 +1174,47 @@
               Reinforcement learning then improves all six tasks, with the largest gains in trash
               bag lifting and milk tea packing at 20 percentage points each.
             </p>
+            <div id="packing">
+              <h3>Paidex-AR vs. Paidex-AE: Can the hand secure a small object?</h3>
+              <p>Choosing the right target is only the first step. On Bench2Dex, two 4B policies control dual UR5 arms with Wuji hands from three camera views, the robot state and a language instruction. <strong>Paidex-AR</strong> predicts 128 discrete action tokens in sequence, then decodes them into motion. <strong>Paidex-AE</strong> generates continuous actions with an action expert.</p>
+              <div class="pack-board">
+                <div class="pack-head">
+                  <strong>Latched stage completion rate (%) ↑</strong>
+                  <div class="pack-tabs" role="group" aria-label="Packing results">
+                    <button type="button" data-pack="ball" data-col="2" aria-pressed="true">Ball packing</button>
+                    <button type="button" data-pack="seasoning" data-col="1" aria-pressed="false">Seasoning</button>
+                    <button type="button" data-pack="mean" data-col="3" aria-pressed="false">Mean</button>
+                  </div>
+                </div>
+                <table aria-label="Bench2Dex packing LSCR in percent">
+                  <thead><tr><th>Policy</th><th>Seasoning</th><th>Ball</th><th>Mean</th></tr></thead>
+                  <tbody>
+                    <tr><th>π₀.₅</th><td>59.33</td><td>16.00</td><td>37.67</td></tr>
+                    <tr><th>Paidex-AR</th><td>62.50</td><td>24.75</td><td>43.63</td></tr>
+                    <tr><th>Paidex-AE</th><td>100.00</td><td>87.50</td><td>93.75</td></tr>
+                  </tbody>
+                </table>
+                <div class="pack-body">
+                  <div aria-live="polite">
+                    <div class="pack-diff"></div>
+                    <div class="pack-chart">
+                      <div class="pack-row" style="--color:#938b83"><span>π₀.₅</span><i></i><b></b></div>
+                      <div class="pack-row" style="--color:#cf974a"><span>Paidex-AR</span><i></i><b></b></div>
+                      <div class="pack-row" style="--color:var(--accent)"><span>Paidex-AE</span><i></i><b></b></div>
+                    </div>
+                    <div class="pack-note"></div>
+                  </div>
+                  <a class="pack-photo" href="assets/figures/packing-rollouts.pdf" target="_blank" rel="noopener">
+                    <span>Paidex-AR</span><span>Paidex-AE</span>
+                    <img loading="lazy" src="assets/figures/packing-ball.jpg" alt="Ball packing" />
+                  </a>
+                </div>
+                <div class="pack-foot"><span>50 trials per task for each Paidex policy · None condition · Published π₀.₅ reference</span><a href="Paidex.pdf#page=13" target="_blank" rel="noopener">Table 11 &amp; Fig. 11 ↗</a></div>
+              </div>
+              <p><strong>Where does the gap open up?</strong> Paidex-AE averages 93.75% across the two tasks, compared with 43.63% for Paidex-AR. The gap is largest in ball packing. In episode 16, Paidex-AR puts the orange ball in the box but misses the small pale ball circled in gold. Its smaller diameter leaves less room for error as the fingertips close.</p>
+              <p><strong>What does a full score mean?</strong> Once a stage is complete, it keeps its credit even if an object slips later. In seasoning episode 35, both policies earn full credit, yet only one of three placements remains intact at the end for Paidex-AR.</p>
+              <p>These results favor the continuous expert for precision grasping in this setup. The policies also differ in task coverage and training time (1,250 steps for AR and 30,000 for AE), so the comparison cannot isolate the effect of action representation alone.</p>
+            </div>
             <div id="checkpoints" class="resources">
               <div class="release-heading">
                 <h3>Run Paidex</h3>
