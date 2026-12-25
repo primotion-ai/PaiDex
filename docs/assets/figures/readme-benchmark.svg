@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="142" height="30" viewBox="0 0 142 30" role="img" aria-label="Benchmark">
+  <title>Benchmark</title>
+  <rect width="142" height="30" rx="6" fill="#c82f18"/>
+  <path fill="#3b211b" d="M6 0H32V30H6Q0 30 0 24V6Q0 0 6 0"/>
+  <g transform="translate(6 5)" fill="none" stroke="#ffe4a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10v5a5 5 0 0 1-10 0V2ZM5 4H1.5v1.5A5 5 0 0 0 6 10.4M15 4h3.5v1.5a5 5 0 0 1-4.5 4.9M10 12v4m-4 2h8m-6 0v-2h4v2"/></g>
+  <text x="87.0" y="20" font-family="Verdana,Arial,sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Benchmark</text>
+</svg>
