@@ -26,7 +26,7 @@
 - [x] Release the [pre-training code](pretrain/README.md)
 - [x] Release the [post-training code](posttrain/README.md)
 - [x] Release the [model weights](https://huggingface.co/lsy2021/Paidex/tree/main/weights)
-- [ ] Open-source the EgoDex evaluation benchmark
+- [x] Release the [Paidex-Instruction Following benchmark](https://huggingface.co/lsy2021/Paidex/tree/main/benchmark) and [evaluation code](evaluation/README.md)
 - [ ] Release the reinforcement learning (RL) code for real robots
 
 ---
@@ -52,10 +52,11 @@ Each benchmark uses a dedicated checkpoint and configuration with the same infer
 
 ## 📊 Open-Loop Evaluation
 
-| Resource | Status |
-| :--- | :--- |
-| Evaluation datasets | Coming soon |
-| Open-loop evaluation interface | Coming soon |
+**Paidex-Instruction Following** uses 1,000 observations from the [Apple EgoDex test split](https://github.com/apple-aiml-research/ml-egodex) and 2,000 paired instructions written for Paidex. Each pair changes either the acting hand or the target object while keeping the image and initial pose fixed.
+
+| Benchmark | Dataset | Evaluation Guide |
+| :--- | :--- | :--- |
+| Paidex-Instruction Following | [Hugging Face](https://huggingface.co/lsy2021/Paidex/tree/main/benchmark) · [Download ZIP](https://huggingface.co/lsy2021/Paidex/resolve/main/benchmark/Paidex-Instruction%20Following.zip) | [Run and score](evaluation/README.md) |
 
 ## 🚀 Getting Started
 
