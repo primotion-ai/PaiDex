@@ -52,7 +52,10 @@ Each benchmark uses a dedicated checkpoint and configuration with the same infer
 
 ## 📊 Open-Loop Evaluation
 
-<!-- Dataset-level open-loop evaluation results will go here. -->
+| Resource | Status |
+| :--- | :--- |
+| Evaluation datasets | Coming soon |
+| Open-loop evaluation interface | Coming soon |
 
 ## 🚀 Getting Started
 
