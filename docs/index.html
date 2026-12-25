@@ -826,7 +826,7 @@
               Over this window the camera moves 7.3 cm and turns 9.3°. Limits of 3 cm and 5° would
               exclude it. Increasing the limits to 20 cm and 20° lets us keep
               <strong>65.76% more pretraining examples</strong> across the training data.
-              <a class="reference-paper" href="Paidex.pdf#page=6" target="_blank" rel="noopener">Table 2 ↗</a>
+              <a class="reference-paper" href="Paidex.pdf#page=7" target="_blank" rel="noopener">Table 2 ↗</a>
             </p>
             <div class="parallel">
               <div>
@@ -944,6 +944,13 @@
               Keep the scene, hand positions and sampling noise fixed. Change just the target
               or the requested hand. Does the predicted reach change with the instruction?
             </p>
+            <p>
+              The <a class="reference-paper" href="assets/figures/fig01-overview.pdf" target="_blank" rel="noopener">Paidex instruction benchmark ↗</a>
+              contains 1,000 instruction pairs on EgoDex, split evenly between hand and target selection.
+              With dense prompts, Paidex passes <strong>55.34%</strong> of hand pairs and
+              <strong>25.57%</strong> of target pairs. TouchWAM-Pretrain reaches 21.88% and 2.68%, respectively.
+              <a class="reference-paper" href="Paidex.pdf#page=10" target="_blank" rel="noopener">Table 5 ↗</a>
+            </p>
             <div class="reach-study" id="paired-test" role="region" aria-label="Matched EgoDex predictions">
               <div id="pair-scenes" role="group" aria-label="Choose the initial scene"></div>
               <div class="pair-board">
@@ -1037,8 +1044,8 @@
               <div id="caption-results" aria-live="polite"></div>
               <p class="note">
                 Paired pass rates (%) averaged over four matched seeds.
-                <a href="Paidex.pdf#page=10" target="_blank" rel="noopener"
-                  >Table 5 in the paper ↗</a
+                <a href="Paidex.pdf#page=11" target="_blank" rel="noopener"
+                  >Table 6 in the paper ↗</a
                 >
               </p>
             </div>
@@ -1089,7 +1096,7 @@
               <p class="note">
                 The example uses the original prompt fields from one observation.
                 The rates aggregate the full paired test across prompts and scenes.
-                <a href="Paidex.pdf#page=10" target="_blank" rel="noopener">Table 6 in the paper ↗</a>
+                <a href="Paidex.pdf#page=11" target="_blank" rel="noopener">Table 7 in the paper ↗</a>
               </p>
             </details>
             <h3 id="scaling">Scaling data and model capacity</h3>
@@ -1110,7 +1117,7 @@
                 <button id="scale-play" type="button" aria-label="Replay scaling curves"><svg><use href="#play"/></svg></button>
                 <output id="epoch-now" aria-live="off">Epoch 1.00</output>
                 <input id="epoch-range" type="range" min="0.13333333" max="1" step="any" value="1" aria-label="Training progress in epochs"/>
-                <a id="scale-ref" href="Paidex.pdf#page=7" target="_blank" rel="noopener">Fig. 6 ↗</a>
+                <a id="scale-ref" href="Paidex.pdf#page=8" target="_blank" rel="noopener">Fig. 6 ↗</a>
               </div>
             </figure>
             <p id="plot-copy" class="note">
@@ -1240,7 +1247,7 @@
             <pre><code id="citation-text">@techreport{liang2026paidex,
   title       = {{Paidex}: Dense Interaction Caption is All You Need},
   author      = {Liang, Shiyi and Meng, Xinpan and Lin, Tong and He, Haisen and Bai, Yifan and
-                 Liu, Zihao and Lang, Siyi and Kang, Zhijie and
+                 Liu, Zihao and Lang, Siyi and Kang, Zhijie and Zhang, Chi and
                  Chang, Xinyuan and Ma, Zhiheng},
   institution = {Primotion},
   year        = {2026},
