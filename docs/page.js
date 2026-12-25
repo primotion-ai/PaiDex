@@ -841,7 +841,7 @@ function drawNav() {
       : sections
           .filter((s) => s.getBoundingClientRect().top <= Math.max(145, innerHeight * 0.26))
           .at(-1)?.id) || "top";
-  const navId = { paired: "policy" }[id] || id;
+  const navId = { paired: "policy", packing: "policy" }[id] || id;
   $(".quote").classList.toggle("active", id === "citation");
   navLinks.forEach((a) => a.classList.toggle("here", a.hash === "#" + navId));
   contents.forEach((a) => {

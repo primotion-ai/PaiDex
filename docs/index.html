@@ -236,8 +236,9 @@
             <a href="#data"><span>III.</span> Data curation</a>
             <a href="#policy"><span>IV.</span> Model &amp; training</a>
             <a href="#paired"><span>V.</span> Instruction following</a>
-            <a href="#results"><span>VI.</span> Results</a>
-            <a href="#citation"><span>VII.</span> BibTeX</a>
+            <a href="#packing"><span>VI.</span> Discrete vs. continuous</a>
+            <a href="#results"><span>VII.</span> Results</a>
+            <a href="#citation"><span>VIII.</span> BibTeX</a>
             <a class="backtop" href="#top">Back to top ↑</a>
           </div>
         </aside>
@@ -1142,9 +1143,33 @@
               </p>
             </details>
           </section>
+          <section id="packing" aria-labelledby="packing-title">
+            <h2 id="packing-title"><span>VI.</span> Discrete vs. continuous actions</h2>
+            <p>Can a policy that selects the right object also grasp it? We test two 4B policies on ball packing in Bench2Dex. Both control dual UR5 arms with Wuji hands using three camera views, the robot state and a language instruction.</p>
+            <p><strong>Paidex-AR</strong> predicts 128 discrete action tokens one at a time, then decodes them into motion. <strong>Paidex-AE</strong> uses an action expert to generate continuous actions directly.</p>
+            <div class="pack-board">
+              <div class="pack-head"><strong>Ball packing · Bench2Dex</strong><span>Latched stage completion rate (%) ↑</span></div>
+              <div class="pack-body">
+                <div>
+                  <div class="pack-diff">+62.75 percentage points for Paidex-AE</div>
+                  <div class="pack-row" style="--color:#938b83;--rate:.16"><span>π₀.₅</span><i></i><b>16.00%</b></div>
+                  <div class="pack-row" style="--color:#cf974a;--rate:.2475"><span>Paidex-AR</span><i></i><b>24.75%</b></div>
+                  <div class="pack-row" style="--color:var(--accent);--rate:.875"><span>Paidex-AE</span><i></i><b>87.50%</b></div>
+                  <div class="pack-note">Each stage counts once completed, even if the object later slips.</div>
+                </div>
+                <a class="pack-photo" href="assets/figures/packing-ball.jpg" target="_blank" rel="noopener">
+                  <span>Paidex-AR</span><span>Paidex-AE</span>
+                  <img loading="lazy" src="assets/figures/packing-ball.jpg" width="1851" height="912" alt="Episode 16. Gold circles highlight the small pale ball between the gray ball and the box. Times are in seconds for AR and policy queries for AE." />
+                </a>
+              </div>
+              <div class="pack-foot"><span>50 trials per Paidex policy · None condition · Published π₀.₅ reference</span><a href="Paidex.pdf#page=13" target="_blank" rel="noopener">Table 11 &amp; Fig. 11 ↗</a></div>
+            </div>
+            <p><strong>Why does the small ball matter?</strong> In episode 16, Paidex-AR places the orange ball in the box but misses the smaller pale ball circled in gold. Its smaller diameter leaves less room for error as the fingers close. Paidex-AR completes one of four stages. Paidex-AE completes all four in the same scene.</p>
+            <p>The continuous expert performs better in this setup. Training duration (1,250 steps for AR versus 30,000 for AE) and task coverage also differ, so the gap cannot be attributed to action representation alone.</p>
+          </section>
           <section id="results" aria-labelledby="results-title">
             <div class="chapter results-heading">
-              <h2 id="results-title"><span>VI.</span> Results</h2>
+              <h2 id="results-title"><span>VII.</span> Results</h2>
               <div class="display-mode" role="group" aria-label="Results view">
                 <button type="button" data-display="charts" aria-pressed="true">
                   <svg aria-hidden="true" viewBox="0 0 20 20">
@@ -1174,47 +1199,6 @@
               Reinforcement learning then improves all six tasks, with the largest gains in trash
               bag lifting and milk tea packing at 20 percentage points each.
             </p>
-            <div id="packing">
-              <h3>Paidex-AR vs. Paidex-AE: Can the hand secure a small object?</h3>
-              <p>Choosing the right target is only the first step. On Bench2Dex, two 4B policies control dual UR5 arms with Wuji hands from three camera views, the robot state and a language instruction. <strong>Paidex-AR</strong> predicts 128 discrete action tokens in sequence, then decodes them into motion. <strong>Paidex-AE</strong> generates continuous actions with an action expert.</p>
-              <div class="pack-board">
-                <div class="pack-head">
-                  <strong>Latched stage completion rate (%) ↑</strong>
-                  <div class="pack-tabs" role="group" aria-label="Packing results">
-                    <button type="button" data-pack="ball" data-col="2" aria-pressed="true">Ball packing</button>
-                    <button type="button" data-pack="seasoning" data-col="1" aria-pressed="false">Seasoning</button>
-                    <button type="button" data-pack="mean" data-col="3" aria-pressed="false">Mean</button>
-                  </div>
-                </div>
-                <table aria-label="Bench2Dex packing LSCR in percent">
-                  <thead><tr><th>Policy</th><th>Seasoning</th><th>Ball</th><th>Mean</th></tr></thead>
-                  <tbody>
-                    <tr><th>π₀.₅</th><td>59.33</td><td>16.00</td><td>37.67</td></tr>
-                    <tr><th>Paidex-AR</th><td>62.50</td><td>24.75</td><td>43.63</td></tr>
-                    <tr><th>Paidex-AE</th><td>100.00</td><td>87.50</td><td>93.75</td></tr>
-                  </tbody>
-                </table>
-                <div class="pack-body">
-                  <div aria-live="polite">
-                    <div class="pack-diff"></div>
-                    <div class="pack-chart">
-                      <div class="pack-row" style="--color:#938b83"><span>π₀.₅</span><i></i><b></b></div>
-                      <div class="pack-row" style="--color:#cf974a"><span>Paidex-AR</span><i></i><b></b></div>
-                      <div class="pack-row" style="--color:var(--accent)"><span>Paidex-AE</span><i></i><b></b></div>
-                    </div>
-                    <div class="pack-note"></div>
-                  </div>
-                  <a class="pack-photo" href="assets/figures/packing-rollouts.pdf" target="_blank" rel="noopener">
-                    <span>Paidex-AR</span><span>Paidex-AE</span>
-                    <img loading="lazy" src="assets/figures/packing-ball.jpg" alt="Ball packing" />
-                  </a>
-                </div>
-                <div class="pack-foot"><span>50 trials per task for each Paidex policy · None condition · Published π₀.₅ reference</span><a href="Paidex.pdf#page=13" target="_blank" rel="noopener">Table 11 &amp; Fig. 11 ↗</a></div>
-              </div>
-              <p><strong>Where does the gap open up?</strong> Paidex-AE averages 93.75% across the two tasks, compared with 43.63% for Paidex-AR. The gap is largest in ball packing. In episode 16, Paidex-AR puts the orange ball in the box but misses the small pale ball circled in gold. Its smaller diameter leaves less room for error as the fingertips close.</p>
-              <p><strong>What does a full score mean?</strong> Once a stage is complete, it keeps its credit even if an object slips later. In seasoning episode 35, both policies earn full credit, yet only one of three placements remains intact at the end for Paidex-AR.</p>
-              <p>These results favor the continuous expert for precision grasping in this setup. The policies also differ in task coverage and training time (1,250 steps for AR and 30,000 for AE), so the comparison cannot isolate the effect of action representation alone.</p>
-            </div>
             <div id="checkpoints" class="resources">
               <div class="release-heading">
                 <h3>Run Paidex</h3>
@@ -1282,7 +1266,7 @@
           </section>
           <section id="citation">
             <div class="chapter">
-              <h2><span>VII.</span> BibTeX</h2>
+              <h2><span>VIII.</span> BibTeX</h2>
               <button class="under" id="copy-bib">
                 <svg><use href="#copy" /></svg><span>Copy BibTeX</span>
               </button>
