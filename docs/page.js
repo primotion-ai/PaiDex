@@ -768,22 +768,6 @@ $$(".diagram").forEach((el) => {
     viewBody.append(im);
   };
 });
-$$("#scale-tabs button").forEach(
-  (btn) =>
-    (btn.onclick = () => {
-      const data = btn.dataset.plot === "data-scale";
-      pressed($("#scale-tabs"), btn);
-      $("#plot").src = "assets/figures/" + btn.dataset.plot + ".png";
-      $("#plot").alt = data
-        ? "Trajectory error and paired pass rate for four amounts of pretraining data"
-        : "Trajectory error and paired pass rate for Paidex-2B, 4B, and 9B";
-      $("#scale-panel").dataset.zoom = data ? "Scaling data volume" : "Scaling model size";
-      $("#scale-panel").setAttribute("aria-label", "Expand " + $("#scale-panel").dataset.zoom);
-      $("#plot-copy").textContent = data
-        ? "From 20,000 to 200,000 hours, paired pass rates continue to improve even as best-of-20 trajectory errors level off. Each run spans 15,000 steps."
-        : "At a fixed data volume, Paidex-9B follows paired instructions more reliably than Paidex-4B at the final checkpoint, despite similar trajectory errors.";
-    }),
-);
 const passRates = {
   dense: [
     [13.17, 55.34],
@@ -794,40 +778,6 @@ const passRates = {
     [4.19, 19.39],
   ],
 };
-function showRates(format) {
-  const rows = passRates[format].map(([a, b], i) => {
-    const variable = i ? "Target selection" : "Hand selection";
-    return (
-      '<div class="mini-bars"><div class="measure">' +
-      variable +
-      "<b>+" +
-      (b - a).toFixed(2) +
-      " pp</b></div>" +
-      [a, b]
-        .map(
-          (value, j) =>
-            '<div class="track"><span style="width:' +
-            ((100 * value) / 60).toFixed(4) +
-            '%"></span><strong aria-label="' +
-            (j ? "Dense training" : "Task-level training") +
-            '">' +
-            value.toFixed(2) +
-            "%</strong></div>",
-        )
-        .join("") +
-      "</div>"
-    );
-  });
-  $("#caption-results").innerHTML = rows.join("");
-}
-showRates("dense");
-$$("#prompt-toggle button").forEach(
-  (btn) =>
-    (btn.onclick = () => {
-      pressed($("#prompt-toggle"), btn);
-      showRates(btn.dataset.format);
-    }),
-);
 const clipCopy = $("#copy-bib");
 clipCopy.onclick = async () => {
   const t = $("#citation-text").textContent,

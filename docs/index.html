@@ -39,8 +39,13 @@
     <script defer src="assets/moments.js"></script>
     <script defer src="closeup.js"></script>
     <script defer src="page.js"></script>
+    <link rel="stylesheet" href="evidence.css"/>
+    <script defer src="assets/scaling.js"></script>
+    <script defer src="evidence.js"></script>
     <link rel="stylesheet" href="architecture.css"/>
     <script defer src="architecture.js"></script>
+    <link rel="stylesheet" href="yuheng.css"/>
+    <script defer src="yuheng.js"></script>
     <link rel="stylesheet" href="trials.css" />
     <link rel="stylesheet" href="film.css" />
     <script defer src="film.js"></script>
@@ -900,22 +905,36 @@
                 >
               </p>
             </details>
-            <details class="explain">
+            <details class="explain" id="yuheng">
               <summary>Progress-guided policy updates with Yuheng <span>+</span></summary>
-              <p>
-                A robot can miss a test tube, recover and still finish the task. Yuheng compares the
-                frames before and after a segment with reference keyframes. We subtract an
-                uncertainty penalty from each progress estimate and take the difference. Segments
-                with larger positive gains receive more weight in the next round of training. Yuheng
-                runs offline.
-              </p>
-              <button class="diagram small" data-zoom="Progress-guided policy updates">
-                <img
-                  loading="lazy"
-                  src="assets/figures/yuheng.png"
-                  alt="Yuheng compares test tube handling with reference keyframes and weights the segments that advance the task."
-                />
-              </button>
+              <p>Two moments in the same successful rollout can teach the policy different things.
+                Follow the test tube from the first reach to the policy update.</p>
+              <div class="yu-layout">
+                <div class="yu-art">
+                  <button type="button" class="diagram" data-zoom="Progress-guided policy updates">
+                    <img src="assets/figures/yuheng.svg" width="850" height="737" loading="lazy"
+                      alt="A test tube rollout, five reference frames, the adjusted progress curve and the resulting training weights."/>
+                  </button>
+                  <svg class="yu-overlay" viewBox="0 0 850.394 737.008" aria-hidden="true">
+                    <g fill="white" stroke="none">
+                      <rect data-region="1" x="45" y="253" width="805" height="129"/>
+                      <rect data-region="2" x="62" y="387" width="770" height="167"/>
+                      <rect data-region="3" x="62" y="554" width="770" height="77"/>
+                      <path data-region="5" d="M0 15H55V640H850V737H0Z"/>
+                      <rect id="yu-cover" x="154" y="432" width="666" height="118" opacity=".89"/>
+                    </g>
+                    <path id="yu-loop" d="M557 640V658M319 689H285M92 689H39Q15 689 15 664V65Q15 41 42 41H60"/>
+                    <rect id="yu-focus" rx="9" fill="none" stroke="#c2361d" stroke-width="4"/>
+                    <circle id="yu-dot" r="8" fill="#c2361d" stroke="white" stroke-width="3"/>
+                  </svg>
+                </div>
+                <div class="yu-notes">
+                  <div class="yu-tools"><button id="yu-play" type="button" aria-label="Play policy update"><svg><use href="#play"/></svg></button><output id="yu-count" aria-live="off"></output><a href="Paidex.pdf#page=5" target="_blank" rel="noopener">Fig. 4 ↗</a></div>
+                  <div id="yu-stages" role="group" aria-label="Policy update stages"></div>
+                  <div class="yu-current"><strong id="yu-stat"></strong><p id="yu-explain"></p></div>
+                </div>
+              </div>
+              <p class="note">The frames and progress curve come from Figure 4. Yuheng scores rollouts offline. The deployed policy runs without it.</p>
             </details>
           </section>
           <section id="paired">
@@ -993,7 +1012,7 @@
               only one seed passes. The same scene can expose a failure that a single
               successful reach would hide.
             </p>
-            <div class="comparison">
+            <div class="comparison" id="caption-gains">
               <div class="comparison-title">
                 <h3>How much do dense captions help?</h3>
                 <p>
@@ -1012,6 +1031,7 @@
               </div>
               <div class="bar-legend">
                 <span>Task-level training</span><span>Dense training</span>
+                <button type="button" id="gain-replay" aria-label="Replay pass rate comparison">↻ Replay</button>
               </div>
               <div id="caption-results" aria-live="polite"></div>
               <p class="note">
@@ -1071,7 +1091,7 @@
                 <a href="Paidex.pdf#page=10" target="_blank" rel="noopener">Table 6 in the paper ↗</a>
               </p>
             </details>
-            <h3>Scaling data and model capacity</h3>
+            <h3 id="scaling">Scaling data and model capacity</h3>
             <p>
               A predictor can propose several reaches and get one close to a demonstration by
               chance. A paired test asks whether the policy changes its choice when one word
@@ -1082,16 +1102,16 @@
               <button aria-pressed="true" data-plot="data-scale">Data volume</button
               ><button aria-pressed="false" data-plot="model-scale">Model size</button>
             </div>
-            <button class="diagram" id="scale-panel" data-zoom="Scaling data volume">
-              <img
-                id="plot"
-                loading="lazy"
-                width="1560"
-                height="545"
-                src="assets/figures/data-scale.png"
-                alt="Trajectory error and paired pass rate for four amounts of pretraining data"
-              />
-            </button>
+            <figure id="scale-panel" aria-label="Scaling curves from the paper">
+              <div id="curve-key" role="group" aria-label="Highlight a series"></div>
+              <div id="curve-grid"></div>
+              <div class="scale-run">
+                <button id="scale-play" type="button" aria-label="Replay scaling curves"><svg><use href="#play"/></svg></button>
+                <output id="epoch-now" aria-live="off">Epoch 1.00</output>
+                <input id="epoch-range" type="range" min="0.13333333" max="1" step="any" value="1" aria-label="Training progress in epochs"/>
+                <a id="scale-ref" href="Paidex.pdf#page=7" target="_blank" rel="noopener">Fig. 6 ↗</a>
+              </div>
+            </figure>
             <p id="plot-copy" class="note">
               From 20,000 to 200,000 hours, paired pass rates continue to improve even as best-of-20
               trajectory errors level off. Each run spans 15,000 steps.
