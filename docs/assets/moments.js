@@ -1,6 +1,6 @@
 const trialMoments = {
   "cap": {
-    "src": "assets/moments/pen-capping-moment.mp4",
+    "src": "assets/moments/pen-capping-1440p.mp4",
     "offset": 26,
     "length": 15.0,
     "frames": 450,
@@ -29,10 +29,11 @@ const trialMoments = {
         3,
         "Fit cap"
       ]
-    ]
+    ],
+    "cover": "assets/moments/pen-capping-1440p.jpg"
   },
   "hang": {
-    "src": "assets/moments/mug-hanging-moment.mp4",
+    "src": "assets/moments/mug-hanging-1440p.mp4",
     "offset": 23,
     "length": 10.166666666666666,
     "frames": 305,
@@ -55,10 +56,11 @@ const trialMoments = {
         2,
         "Release mug"
       ]
-    ]
+    ],
+    "cover": "assets/moments/mug-hanging-1440p.jpg"
   },
   "pack": {
-    "src": "assets/moments/milk-tea-moment.mp4",
+    "src": "assets/moments/milk-tea-1440p.mp4",
     "offset": 26,
     "length": 20.666666666666668,
     "frames": 620,
@@ -93,10 +95,11 @@ const trialMoments = {
         2,
         "Close bag"
       ]
-    ]
+    ],
+    "cover": "assets/moments/milk-tea-1440p.jpg"
   },
   "uncap": {
-    "src": "assets/moments/test-tube-moment.mp4",
+    "src": "assets/moments/test-tube-1440p.mp4",
     "offset": 30,
     "length": 11.0,
     "frames": 330,
@@ -119,10 +122,11 @@ const trialMoments = {
         1.5,
         "Separate"
       ]
-    ]
+    ],
+    "cover": "assets/moments/test-tube-1440p.jpg"
   },
   "plug": {
-    "src": "assets/moments/connector-moment.mp4",
+    "src": "assets/moments/connector-1440p.mp4",
     "offset": 43.8,
     "length": 11.8,
     "frames": 354,
@@ -139,10 +143,11 @@ const trialMoments = {
         1,
         "Release"
       ]
-    ]
+    ],
+    "cover": "assets/moments/connector-1440p.jpg"
   },
   "lift": {
-    "src": "assets/moments/bag-lift-moment.mp4",
+    "src": "assets/moments/bag-lift-1440p.mp4",
     "offset": 42,
     "length": 10.0,
     "frames": 300,
@@ -159,6 +164,7 @@ const trialMoments = {
         1.5,
         "Lift bag"
       ]
-    ]
+    ],
+    "cover": "assets/moments/bag-lift-1440p.jpg"
   }
 };

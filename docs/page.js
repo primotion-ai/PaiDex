@@ -503,7 +503,8 @@ function sync() {
   seek.value = elapsed / duration;
   seek.style.setProperty("--pos", seek.value * 100 + "%");
   seek.setAttribute("aria-valuetext", time(elapsed) + " of " + time(Math.round(duration)));
-  $("#main-clock").textContent = time(elapsed) + " / " + time(Math.round(duration));
+  const quality=movie.videoHeight ? " · "+movie.videoHeight+"p" : "";
+  $("#main-clock").textContent = time(elapsed) + " / " + time(Math.round(duration))+quality;
   if (
     slice.start > 0 &&
     movie.currentTime >= slice.start + duration &&
@@ -519,7 +520,7 @@ function chooseMovie(i) {
   const f = featured[current];
   $("#source-trial").title = "Watch the continuous recording at this moment";
   movie.pause();
-  movie.poster = f.poster;
+  movie.poster = trialMoments[f.key].cover || f.poster;
   const slice = preview(f);
   movie.src = slice.src;
   if (slice.start) movie.currentTime = slice.start;
