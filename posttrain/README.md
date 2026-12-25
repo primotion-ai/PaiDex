@@ -6,7 +6,15 @@ All three benchmarks use the same training and inference commands. Choose a benc
 
 ## Load Checkpoint
 
-Put the Qwen3.5-4B configuration, tokenizer, image processor, and chat template in `models/Qwen3.5-4B/`. Save the [benchmark checkpoint](../README.md#checkpoints) as `weights/$TASK/model.safetensors`.
+| Benchmark | Checkpoint | `TASK` |
+| --- | --- | --- |
+| HandsOn | [Paidex-HandsOn](https://huggingface.co/lsy2021/Paidex/tree/main/weights/handson) | `handson` |
+| DexJoCo-X | [Paidex-DexJoCo-X](https://huggingface.co/lsy2021/Paidex/tree/main/weights/dexjoco-x) | `dexjoco-x` |
+| Bench2Dex | [Paidex-Bench2Dex](https://huggingface.co/lsy2021/Paidex/tree/main/weights/bench2dex) | `bench2dex` |
+
+Download `model.safetensors` from the checkpoint link above and save it in `weights/$TASK/`. Set `TASK` in the example below to match your benchmark.
+
+Put the Qwen3.5-4B configuration, tokenizer, image processor, and chat template in `models/Qwen3.5-4B/`.
 
 ```bash
 TASK=handson
