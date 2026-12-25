@@ -1,0 +1,88 @@
+#alignment {
+  --a:var(--accent);
+  --b:#76501d;
+  --split:53.9642%;
+  scroll-margin-top:0px;
+  margin-top:42px;
+}
+#alignment>h3{margin-top:0}
+.align-workbench{margin:20px 0 12px;border-block:1px solid var(--line);padding:19px 0 15px;font:500 14px/1.4 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.align-top,.align-top>div,.align-head,.align-options,.align-transport,.align-frame>span,.align-stamps,.align-transport button{display:flex;align-items:center}
+.align-top,.align-stamps,.align-head{justify-content:space-between;gap:7px}
+.align-top b{font-weight:620;font-size:15px}
+.align-top>div{border:1px solid var(--line);border-radius:6px;padding:3px;background:#fffdf9}
+.align-top button{border-radius:4px;font:570 13px/1.25 var(--sans);padding:7px 13px;color:var(--muted)}
+.align-top button[aria-pressed=true]{color:white;background:var(--ink)}
+.align-top button:hover:not([aria-pressed=true]){background:var(--tint)}
+.align-clock{position:relative;margin:41px 0 21px;touch-action:pan-y}
+.align-tape{display:grid;grid-template-columns:var(--split) 1fr;position:relative;height:20px;isolation:isolate}
+.align-tape>span{display:flex;align-items:center;padding-left:12px;font:610 12px/1 var(--sans);letter-spacing:.02em;position:relative;z-index:2;pointer-events:none}
+.align-tape>span>b{position:absolute;top:-24px;left:0;font:600 12.5px/1 var(--sans)}
+.align-tape>span+span>b{left:7px}
+.align-tape>span::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 6px,rgba(255,255,255,.31) 6px 7px);pointer-events:none}
+.align-tape>span:first-child{border-radius:5px 0 0 5px;color:var(--a);background:#f6d9cc}
+.align-tape>span:nth-child(2){border-radius:0 5px 5px 0;color:var(--b);background:#efdfbf;border-left:1px solid #a58152}
+.align-active-window{display:block;position:absolute;left:51.4%;width:16.37%;inset-block:-4px;border-radius:4px;border:2px solid var(--ink);background:#fffcf425;z-index:3;pointer-events:none}
+.align-active-window:before{content:"";position:absolute;left:-4px;top:-4px;bottom:-4px;width:6px;border-radius:3px;background:var(--ink)}
+.align-active-window>i{display:block;height:100%;position:absolute;left:0;top:0;width:1.5px;background:var(--ink);opacity:.64}
+#align-start{position:absolute;top:-10px;left:0;width:100%;height:40px;touch-action:pan-y;cursor:ew-resize;z-index:5;opacity:0;margin:0;padding:0;appearance:none}
+#align-start::-webkit-slider-thumb{appearance:none;width:18px;height:44px}
+#align-start::-moz-range-thumb{width:18px;height:44px}
+.align-clock:has(input:focus-visible) .align-active-window{outline:2px solid var(--accent);outline-offset:4px}
+.align-stamps{font:500 10.5px/1 var(--mono);color:var(--muted);margin-top:12px;position:relative}
+.align-stamps span:nth-child(2){position:absolute;left:var(--split);transform:translateX(-50%)}
+.align-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3.2cqw,40px)}
+.align-grid>div{min-width:0}
+.align-frame{position:relative;overflow:hidden;border-radius:8px;background:var(--tint);aspect-ratio:960/728}
+.align-frame video{display:block;width:100%;height:100%}
+.align-frame>span,.align-frame>output{position:absolute;top:10px;padding:6px 9px;border-radius:4px;font:520 11px/1.1 var(--mono);background:#272322de;color:white}
+.align-frame>span{left:10px}
+.align-frame>output{right:10px}
+.align-frame>span[data-part=A]{background:#913922ee}
+.align-frame>span[data-part=B]{background:#705026ee}
+.align-transport{gap:12px;font:500 12px/1 var(--mono);margin-top:7px}
+.align-transport button{justify-content:center;min-width:27px;min-height:31px}
+.align-transport svg{width:17px;height:17px}
+#align-step{width:100%;min-width:25px;flex:1;cursor:pointer;accent-color:var(--accent);margin:0;padding:0;height:26px}
+#align-counter{white-space:nowrap}
+#align-rate{font:600 13px/1 var(--sans);min-width:41px}
+.align-transport button:hover{color:var(--accent)}
+.align-prompt{align-self:start}
+.align-head{color:var(--muted);font:500 11px/1.4 var(--mono)}
+.align-head>.micro{color:var(--a);font-size:11px;letter-spacing:.06em}
+.align-head>.micro[data-part=B]{color:var(--b)}
+#alignment h4{font:540 clamp(23px,3.4cqw,34px)/1.07 var(--serif);margin:13px 0 10px;letter-spacing:-.025em}
+.align-options{gap:20px;border-bottom:1px solid var(--hair)}
+.align-options button{color:var(--muted);font:560 13px/1.15 var(--sans);height:32px;margin-bottom:-1px;border-bottom:2px solid transparent}
+.align-options button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.align-options button:hover{color:var(--accent)}
+#alignment .align-options button,#alignment .align-top button{transition:none}
+#alignment #align-exact{font:430 clamp(14px,1.85cqw,16px)/1.52 var(--sans);letter-spacing:-.006em;color:var(--text);margin:12px 0 11px;min-height:9.1em}
+#align-caption{font:560 13px/1.3 var(--sans);min-height:24px}
+.align-split{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:3px;margin:16px 0 11px}
+.align-split i{height:10px;background:#dc694b;border-radius:1.5px;opacity:.76}
+.align-split i[data-part=B]{background:#d39d57}
+.align-split i[data-active=true]{opacity:1;box-shadow:0 0 0 1.45px var(--ink)}
+#alignment .align-summary{font:440 14px/1.48 var(--sans);color:var(--text);margin:0}
+#alignment .align-credit{margin-top:0}
+#alignment .align-credit a{white-space:nowrap;font-weight:570;color:var(--accent)}
+@container(max-width:721px){
+ .align-grid{grid-template-columns:1fr 1.05fr;gap:17px}
+ .align-options{gap:13px}
+ #alignment #align-exact{font-size:13px}
+}
+@container(max-width:604px){
+ .align-grid{grid-template-columns:1fr;gap:12px}
+ .align-top{align-items:start;flex-direction:column;gap:10px}
+ .align-top>div{width:100%}
+ .align-top button{flex:1;white-space:nowrap;font-size:13px}
+ .align-top button:first-child{flex:2}
+ .align-tape>span{padding-left:7px;font-size:11px}
+ .align-active-window{background:transparent}
+ .align-workbench #align-source{font-size:10.5px}
+ .align-head{margin-top:1px}
+ #alignment #align-exact{min-height:0;font-size:14px}
+ .align-options{gap:20px}
+ .align-split{gap:2px}
+ .align-clock{margin-bottom:17px}
+}

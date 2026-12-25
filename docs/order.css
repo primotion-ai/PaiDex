@@ -1,0 +1,96 @@
+#prompt-order { overflow-anchor: none; }
+.order-example {
+  display: grid;
+  grid-template-columns: minmax(148px, 27%) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(20px, 3.4vw, 46px);
+  margin: 23px 0 31px;
+}
+.order-context img { border-radius: 7px; width: 100%; }
+.order-context div > span, #order-fields b {
+  display: block;
+  font: 500 11px/1.3 var(--mono);
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: .072em;
+}
+.order-context div > span { margin: 15px 0 9px; }
+.order-context strong {
+  display: block;
+  font: 500 clamp(20px, 1.8vw, 25px)/1.17 var(--serif);
+  text-wrap: pretty;
+  letter-spacing: -.025em;
+}
+#reorder {
+  min-height: 40px;
+  padding: 7px 13px;
+  margin-top: 17px;
+  display: inline-flex;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 580 13px/1.24 var(--sans);
+  color: var(--accent);
+  align-items: center;
+}
+#reorder:hover { background-color: var(--tint); }
+#reorder svg { height: 15px; width: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
+#order-fields { display: grid; margin: 0; padding: 0; list-style: none; gap: 19px; counter-reset: field; }
+#order-fields li { padding: 0 0 0 36px; position: relative; counter-increment: field; isolation: isolate; background: var(--paper); }
+#order-fields li::before {
+  content: "0" counter(field);
+  font: 500 12px/1.27 var(--mono);
+  color: var(--accent);
+  position: absolute;
+  top: 0;
+  left: 1px;
+}
+#order-fields b { margin-bottom: 4px; }
+#order-fields span { font: 430 14px/1.55 var(--sans); color: var(--text); }
+#order-fields mark { background: #f8e2ca; color: var(--ink); border-radius: 2px; }
+.order-heading, .order-switch { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; }
+.order-heading { margin: 10px 0 19px; justify-content: space-between; }
+.order-heading h4 { margin: 0; font: 540 22px/1.2 var(--serif); letter-spacing: -.02em; }
+.order-switch { gap: 2px; padding: 3px; border-radius: 7px; background: #f2ebe3; }
+.order-switch button { padding: 8px 12px; font: 540 13px/1.2 var(--sans); color: var(--muted); }
+.order-switch button[aria-pressed="true"] { color: var(--accent); background: var(--paper); box-shadow: 0 1px 4px #66442a12; border-radius: 5px; }
+.order-units, .order-row { display: grid; grid-template-columns: 1fr 1.5fr 1.5fr .86fr; gap: 3.4%; align-items: center; }
+.order-units > :last-child, .order-row b { text-align: right; }
+.order-units, .order-row small { color: var(--muted); font: 500 13px/1.28 var(--sans); }
+.order-units { padding-bottom: 10px; }
+.order-row { border-top: 1px solid var(--hair); padding: 14px 0; color: var(--ink); font: 560 16px/1.35 var(--sans); font-variant-numeric: tabular-nums; }
+.order-row small { display: none; }
+.order-row b { font-size: 15px; font-weight: 610; color: var(--accent); white-space: nowrap; }
+.order-row i {
+  display: block;
+  height: 6px;
+  border-radius: 0 3px 3px 0;
+  margin-top: 5px;
+  width: var(--width);
+  background: #d5a669;
+}
+.order-row span + span i { background: var(--red); }
+#order-scores { padding-bottom: 4px; border-bottom: 1px solid var(--hair); }
+.order-outcome { margin-top: 13px; font-size: 15px; color: var(--text); }
+#prompt-order .order-outcome + p { margin-top: 7px; }
+@media(max-width: 760px) {
+  .order-example { grid-template-columns: 1fr; gap: 23px; }
+  .order-context { display: grid; grid-template-columns: 40% 1fr; gap: 18px; align-items: center; }
+  .order-context img { object-fit: cover; width: 100%; height: 100%; max-height: 150px; }
+  .order-context div > span { margin-top: 0; font-size: 10px; }
+  #order-fields li { padding-left: 26px; }
+  .order-units { display: none; }
+  .order-row { grid-template-columns: 1fr 1fr auto; gap: 10px; }
+  .order-row strong { grid-column: 1/-1; font-size: 14px; }
+  .order-row strong::after { content: " training order"; }
+  .order-row small { display: block; font-size: 11px; margin-bottom: 7px; white-space: nowrap; }
+  .order-row b { align-self: start; font-size: 14px; }
+  #reorder { padding: 6px 9px; margin-top: 10px; min-height: 38px; }
+}
+@media(max-width: 385px) {
+  #reorder { padding-inline: 6px; gap: 5px; font-size: 12px; }
+  .order-switch button { padding-inline: 8px; }
+  .order-context { gap: 12px; }
+  .order-row { gap: 8px; font-size: 15px; }
+  .order-row b { font-size: 13px; }
+}

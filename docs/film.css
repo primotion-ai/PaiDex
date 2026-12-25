@@ -1,0 +1,49 @@
+#open-overview {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  color: #342a23;
+  background: rgba(255,253,248,.92);
+  padding: 8px 12px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #4b3d241c, 0 2px 8px #3f2e1710;
+  font: 600 13px/1.2 var(--sans);
+  transition: background .18s, color .18s;
+}
+#open-overview svg { width: 13px; height: 13px; color: var(--red); }
+#open-overview span { color: var(--muted); font: 450 12px/1 var(--mono); }
+#open-overview:hover { background: white; color: var(--accent); }
+#project-film { max-width: min(94vw, calc((94dvh - 123px) * 1.77778),1400px); background: var(--paper); }
+#project-film[open] { display: grid; grid-template-rows: auto auto auto; }
+#movie-name { font: 530 23px/1.15 var(--serif); margin: 0; letter-spacing: -.01em; }
+.overview-heading, .overview-controls, #save-film { display: flex; align-items: center; gap: 18px; }
+.overview-heading, .overview-controls { min-width: 0; padding: 9px 20px; }
+.overview-heading .micro { padding-right: 18px; border-right: 1px solid var(--line); color: var(--accent); }
+#save-film { margin-left: auto; gap: 7px; font: 540 13px/1.3 var(--sans); color: var(--text); }
+#save-film svg { width: 17px; height: 17px; }
+#save-film:hover, #exit-film:hover { color: var(--accent); }
+#report-film { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; background: #1c1916; }
+.overview-controls { min-height: 64px; gap: 13px; }
+.overview-controls label { color: var(--muted); font: 480 13px/1.3 var(--sans); }
+#movie-story { min-width: 0; text-overflow: ellipsis; font: 540 14px/1.2 var(--sans); color: var(--text); border: 1px solid var(--line); cursor: pointer; background: var(--paper); border-radius: 6px; padding: 9px 12px; max-width: 68%; }
+#movie-visit { margin-left: auto; min-height: 36px; }
+@media(max-width:970px) {
+  #open-overview { top: 12px; right: 12px; font-size: 12px; padding: 7px 10px; }
+}
+@media(max-width:760px) {
+  #open-overview { top: 9px; right: 9px; font-size: 11px; gap: 6px; padding: 6px 8px; }
+  #open-overview span { font-size: 10px; }
+  #open-overview svg { width: 12px; height: 12px; }
+}
+@media(max-width:720px), (max-height:510px) {
+  #project-film { max-width: min(97vw, calc((96dvh - 93px)*1.77778)); max-height: 97dvh; }
+  .overview-controls { min-height: 47px; }
+  .overview-heading, .overview-controls { padding: 5px 11px; gap: 10px; }
+  .overview-heading .micro, .overview-controls label, #save-film span { display: none; }
+  #movie-name { font-size: 20px; }
+  #movie-story { flex: 1; padding: 7px 6px; font-size: 12px; }
+  #movie-visit { font-size: 12px; }
+}

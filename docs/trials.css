@@ -1,0 +1,148 @@
+#trials { --pad: clamp(18px,2.45vw,38px); width: min(96vw,1420px); max-width: none; max-height: 95dvh; }
+#trials [hidden], #duet-open[hidden] { display: none; }
+#compare-trials { gap: 9px; }
+#compare-trials svg { width: 19px; height: 19px; }
+#duet-open svg, #compare-trials svg { fill: none; stroke: currentColor; stroke-width: 1.65; }
+#duet-open:not([hidden]) + .shot-choice { margin-left: 0; }
+.duet-head, .duet-tabs, .duet-controls, #duet-phases, #duet-zoom, .duet-screen figcaption,
+.duet-screen figcaption button { display: flex; align-items: center; }
+.duet-head { gap: clamp(20px,3.25vw,56px); padding: 20px var(--pad); border-bottom: 1px solid var(--hair); }
+.duet-head h2 { font: 510 clamp(26px,2.3vw,35px)/1.08 var(--serif); letter-spacing: -.026em; margin: 0; }
+.duet-tabs { gap: 5px; border: 1px solid var(--hair); border-radius: 9px; padding: 3px; background: #f3eee7; }
+.duet-tabs button {
+  font: 550 14px/1.25 var(--sans);
+  color: var(--muted); padding: 9px 15px; white-space: nowrap; border-radius: 6px;
+}
+.duet-tabs button:hover { color: var(--ink); }
+.duet-tabs button[aria-pressed="true"] { background: var(--paper); color: var(--accent); box-shadow: 0 1px 4px #41231012; }
+#trials-close { margin-left: auto; flex: 0 0 auto; color: var(--muted); }
+#trials-close:hover { color: var(--accent); }
+.duet-screen { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; position: relative; background: #292421; color: #fff; }
+.duet-screen figure { margin: 0; background: #201d1b; min-width: 0; }
+.duet-crop { aspect-ratio: 16/9; overflow: hidden; position: relative; width: min(100%,104dvh); margin-inline: auto; background: #ece8e3; isolation: isolate; }
+.duet-crop video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 0 0; will-change: transform; cursor: pointer; }
+.duet-screen figcaption { min-height: 49px; color: #fff; padding: 7px var(--pad); line-height: 1; gap: 17px; }
+.duet-screen figcaption strong { font: 590 15px/1.2 var(--sans); }
+.duet-screen figcaption output { color: #dbd1c5; font: 450 13px/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.duet-screen figcaption button { gap: 9px; color: #f9d29f; margin-left: auto; font: 550 13px/1.25 var(--sans); min-height: 32px; }
+.duet-screen figcaption button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.duet-screen figcaption button svg, #duet-zoom svg { width: 15px; height: 15px; }
+#duet-loading { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); padding: 12px 18px; font: 510 14px/1.3 var(--sans); text-align: center; background: #1d1815ea; border-radius: 8px; pointer-events: none; }
+.duet-controls { gap: 20px; background: #201d1b; padding: 9px var(--pad) 14px; border-top: 1px solid #383531; color: var(--paper); }
+#duet-toggle { background: var(--paper); color: var(--ink); border-radius: 50%; width: 38px; height: 38px; flex: 0 0 auto; }
+#duet-toggle:hover { background: #fae9d4; }
+#duet-toggle svg { width: 17px; height: 17px; }
+#duet-clock { font: 440 13px/1.1 var(--mono); color: #f8f5ef; min-width: 90px; text-align: right; white-space: nowrap; }
+#duet-seek { margin: 0; flex: 1; min-width: 35px; width: 100%; cursor: pointer; accent-color: #f15335; }
+#duet-zoom, #duet-speed { border: 1px solid #5d544a; border-radius: 6px; min-height: 34px; padding: 6px 10px; color: var(--paper); font: 530 13px/1.3 var(--sans); white-space: nowrap; cursor: pointer; background: none; }
+#duet-zoom { gap: 8px; justify-content: center; min-width: 104px; }
+#duet-speed { color-scheme: dark; }
+#duet-zoom:hover, #duet-speed:hover { background: #433d38; }
+.duet-story { padding: 23px var(--pad) 27px; display: flex; align-items: center; gap: 4%; }
+#duet-phases { align-self: flex-start; gap: 16px; flex: 0 0 auto; }
+#duet-phases button { color: var(--muted); font: 570 14px/1.2 var(--sans); padding: 9px 0 11px; border-bottom: 2px solid transparent; }
+#duet-phases button[aria-pressed="true"] { color: var(--accent); border-color: var(--red); }
+#duet-phases button:hover { color: var(--accent); }
+.duet-story p { font: 440 18px/1.4 var(--serif); margin: 0; color: var(--ink); }
+.duet-story small { display: block; font: 440 13px/1.42 var(--sans); color: var(--muted); margin-top: 6px; }
+@media (min-width: 920px) and (max-height: 680px) {
+  .duet-head { padding-block: 10px; }
+  .duet-crop { width: min(100%,95dvh); }
+  .duet-story { padding-block: 12px 16px; }
+  .duet-story p { font-size: 16px; }
+}
+@media (max-width: 919px) {
+  .duet-story { display: block; padding-block: 10px 18px; }
+  #duet-phases { margin-bottom: 10px; gap: 25px; }
+  .duet-tabs button { padding-inline: 12px; }
+  .duet-head { gap: 14px; }
+  .duet-controls { gap: 14px; }
+}
+@media (max-width: 740px) {
+  #trials { --pad: 15px; }
+  .duet-head { flex-wrap: wrap; padding-block: 10px 14px; gap: 7px; }
+  .duet-tabs { order: 3; width: 100%; gap: 2px; }
+  .duet-tabs button { padding: 8px 5px; flex: 1; font-size: 13px; }
+  .duet-screen figcaption { gap: 9px; min-height: 37px; padding-block: 2px; }
+  .duet-screen figcaption strong { font-size: 13px; }
+  .duet-screen figcaption output, .duet-screen figcaption button { font-size: 12px; }
+  .duet-screen figcaption button { gap: 5px; }
+  .duet-controls { gap: 10px; padding-block: 8px; }
+  .duet-story p { font-size: 16px; }
+  .duet-story small { font-size: 12px; margin-top: 5px; }
+  #duet-clock { font-size: 11px; min-width: auto; }
+  #duet-toggle { width: 33px; height: 33px; }
+  #duet-toggle svg { width: 15px; height: 15px; }
+  #duet-speed, #duet-zoom { min-height: 32px; padding: 6px; font-size: 12px; }
+  #duet-zoom { min-width: 76px; }
+  #duet-zoom svg { display: none; }
+  #duet-loading { white-space: nowrap; padding: 10px; font-size: 12px; }
+  #duet-phases { gap: 21px; }
+  #duet-open { padding: 6px; width: 33px; }
+  #duet-open span { display: none; }
+}
+@media (max-width: 665px) and (orientation: portrait) {
+  .duet-screen { grid-template-columns: 1fr; }
+  .duet-crop { width: min(100%, 42dvh); }
+  .duet-head h2 { font-size: 23px; }
+  .duet-story { padding-top: 6px; }
+  #duet-clock { display: none; }
+  #duet-loading { top: 50%; }
+}
+@media (max-width: 665px) and (orientation: landscape) {
+  .duet-crop { width: 100%; }
+  .duet-head { padding: 6px 13px; }
+  .duet-head h2, #duet-clock { display: none; }
+  .duet-tabs { order: 0; width: auto; flex: 1; }
+  .duet-tabs button { padding-block: 5px; }
+}
+@media (max-width: 374px) {
+  #trials { --pad: 11px; }
+  #duet-open { padding: 4px; width: 27px; min-height: 31px; }
+  .duet-tabs button { font-size: 12px; padding-inline: 3px; }
+  .duet-story p { font-size: 15px; }
+  #duet-phases { gap: 14px; }
+  #duet-phases button { font-size: 13px; }
+  #compare-trials { gap: 4px; }
+  #compare-trials svg { width: 16px; }
+}
+/* Keep both recordings and transport controls together on small displays. */
+@media (max-width:665px) and (orientation:portrait) {
+  .duet-story { padding-block: 5px 12px; }
+  #duet-phases { margin-bottom: 7px; }
+  .duet-head { padding-block: 9px; }
+}
+@media (orientation:portrait) and (max-height:765px) and (max-width:665px),
+       (orientation:landscape) and (max-height:570px) {
+  #trials { --pad: 12px; }
+  .duet-head { padding: 4px var(--pad); align-items: center; gap: 7px; flex-wrap: nowrap; min-height: 47px; }
+  .duet-head h2 { display: block; position: absolute; height: 1px; width: 1px; clip-path: inset(100%); overflow: hidden; }
+  .duet-tabs { order: 0; width: auto; flex: 1; max-width: 425px; }
+  .duet-tabs button { font-size: 12px; padding: 6px; }
+  .duet-controls { padding-block: 5px; gap: 11px; }
+  .duet-screen figcaption { min-height: 32px; padding-block: 0; }
+  .duet-screen figcaption strong, .duet-screen figcaption output, .duet-screen figcaption button { font-size: 12px; }
+  #duet-phases button { padding-block: 6px; }
+  .duet-story { padding-block: 5px 8px; }
+  .duet-story p { font-size: 15px; }
+  .duet-story small { margin-top: 2px; font-size: 11px; }
+  #duet-clock { display: none; }
+  #duet-toggle { width: 32px; height: 32px; }
+  #duet-zoom, #duet-speed { min-height: 32px; }
+}
+@media (orientation:landscape) and (max-height:570px) {
+  .duet-crop { width: min(100%, max(52dvh, calc((95dvh - 194px) * 1.777778))); }
+  .duet-story { display: flex; align-items: center; gap: 3%; }
+  #duet-phases { align-self: center; gap: 14px; margin: 0; }
+  #duet-phases button { font-size: 13px; }
+  .duet-story p { font-size: 14px; line-height: 1.22; }
+  .duet-screen figcaption { gap: 9px; }
+}
+@media (max-width: 365px) and (max-height: 765px) {
+  #trials { --pad: 8px; }
+  .duet-tabs button { padding-inline: 3px; font-size: 11px; }
+  .duet-crop { width: min(100%,max(35dvh, calc((95dvh - 270px) * .888889))); }
+  .duet-story p { font-size: 14px; line-height: 1.3; }
+  #duet-phases { margin-bottom: 4px; }
+  #duet-phases button { font-size: 12px; }
+}

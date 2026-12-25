@@ -1,28 +1,1468 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paidex</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: #fff;
-      color: #101828;
-      font-family: system-ui, sans-serif;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(3rem, 10vw, 6rem);
-      letter-spacing: -0.05em;
-    }
-  </style>
-</head>
-<body>
-  <h1>Paidex</h1>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Paidex · Dense Interaction Caption is All You Need</title>
+    <meta
+      name="description"
+      content="Paidex is a vision-language-action model for dexterous manipulation from Primotion. Explore real robot demonstrations, interaction captions, and benchmark results."
+    />
+    <meta name="theme-color" content="#fcfaf6" />
+    <meta property="og:title" content="Paidex — Dense Interaction Caption is All You Need" />
+    <meta
+      property="og:description"
+      content="Dexterous robot manipulation learned from 200,000 hours of egocentric human demonstrations."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://primotion-ai.github.io/Paidex/assets/recordings/pack.jpg"
+    />
+    <link rel="icon" href="assets/figures/mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/newsreader.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="reaches.css"/>
+    <script defer src="assets/reaches/pairs.js"></script>
+    <script defer src="reaches.js"></script>
+    <link rel="stylesheet" href="order.css" />
+    <link rel="stylesheet" href="resources.css" />
+    <script defer src="order.js"></script>
+    <script defer src="assets/recordings.js"></script>
+    <script defer src="assets/moments.js"></script>
+    <script defer src="closeup.js"></script>
+    <script defer src="page.js"></script>
+    <link rel="stylesheet" href="trials.css" />
+    <link rel="stylesheet" href="film.css" />
+    <script defer src="film.js"></script>
+    <script defer src="trials.js"></script>
+    <script defer src="results.js"></script>
+    <link rel="stylesheet" href="captions.css" />
+    <script defer src="assets/interactions.js"></script>
+    <script defer src="assets/bookmarks.js"></script>
+    <script defer src="hand-view.js"></script>
+    <script defer src="captions.js"></script>
+    <link rel="stylesheet" href="screening.css" />
+    <script defer src="assets/screening/measurements.js"></script>
+    <script defer src="screening.js"></script>
+    <link rel="stylesheet" href="alignment.css" />
+    <script defer src="alignment.js"></script>
+    <link rel="stylesheet" href="viewpoint.css" />
+    <script defer src="assets/observation/motion.js"></script>
+    <script defer src="viewpoint.js"></script>
+    <link rel="stylesheet" href="films.css" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M6 3v18l15-9z" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path stroke-width="4.4" stroke-linecap="butt" d="M8 4v16M16 4v16" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M9 4H4v5m0 6v5h5m6 0h5v-5m0-6V4h-5" />
+      </symbol>
+      <symbol id="pdf" viewBox="0 0 24 24">
+        <path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M15 4V3H3v12h1" />
+      </symbol>
+      <symbol id="citeIcon" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M2 11Q2 4 10 4v3Q6 7 6 11h4v8H2zm12 0q0-7 8-7v3q-4 0-4 4h4v8h-8z"
+        />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="burger" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></symbol>
+    </svg>
+    <a href="#main" class="skip">Skip to research</a>
+    <header>
+      <div class="wide bar">
+        <a href="#top" class="brand" aria-label="Primotion, return to top"
+          ><img src="assets/figures/primotion.svg" alt="Primotion"
+        /></a>
+        <nav id="navigation" aria-label="Main">
+          <a href="#top" class="here">Overview</a><a href="#demos">Demos</a
+          ><a href="#method">Captions</a><a href="#data">Data</a><a href="#policy">Method</a
+          ><a href="#results">Results</a><a href="#team">Team</a>
+        </nav>
+        <a class="quote" href="#citation"
+          ><svg><use href="#citeIcon" /></svg>Cite</a
+        >
+        <button
+          id="menu"
+          class="icon"
+          aria-label="Menu"
+          aria-controls="navigation"
+          aria-expanded="false"
+        >
+          <svg><use href="#burger" /></svg>
+        </button>
+      </div>
+      <div id="read-progress"></div>
+    </header>
+    <main id="main">
+      <section class="hero wide" id="top" aria-label="Paidex overview">
+        <div class="intro">
+          <a href="#team" class="eyebrow"
+            ><span></span> Primotion Team <svg><use href="#ext" /></svg
+          ></a>
+          <h1>Paidex</h1>
+          <p class="subtitle">Dense Interaction Caption<br /><i>is All You Need</i></p>
+          <p class="dek">
+            A vision-language-action model for dexterous manipulation, pretrained on
+            <b>200,000 hours</b> of egocentric human demonstrations.
+          </p>
+          <div class="links">
+            <a class="button primary" href="Paidex.pdf" target="_blank" rel="noopener"
+              ><svg><use href="#pdf" /></svg>Paper</a
+            >
+            <a
+              class="button"
+              href="https://github.com/primotion-ai/Paidex"
+              target="_blank"
+              rel="noopener"
+              ><img src="assets/figures/github.svg" alt="" />Code</a
+            >
+            <a
+              class="button"
+              href="https://huggingface.co/lsy2021/Paidex"
+              target="_blank"
+              rel="noopener"
+              ><img src="assets/figures/model.svg" alt="" />Models</a
+            >
+          </div>
+        </div>
+        <figure class="feature">
+          <div class="cinema">
+            <video
+              id="main-film"
+              muted
+              playsinline
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="assets/recordings/pack.jpg"
+              aria-label="The robot packs a drink and closes the paper bag."
+            ></video>
+            <div class="real"><span></span>Real robot</div>
+            <button id="open-overview" type="button" aria-label="Watch project film, 1 minute 35 seconds" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#play" /></svg>Watch film <span>1:35</span>
+            </button>
+            <div class="film-bar">
+              <button id="main-toggle" class="circle" aria-label="Play demonstration">
+                <svg><use href="#play" /></svg>
+              </button>
+              <div>
+                <strong id="main-name">Milk tea packing</strong
+                ><span id="main-clock">00:00 / 00:21</span>
+              </div>
+              <button type="button" id="source-trial">Full trial ↗</button>
+              <button id="open-main" class="icon" aria-label="Expand demonstration">
+                <svg><use href="#expand" /></svg>
+              </button>
+              <input
+                type="range"
+                step="0.001"
+                min="0"
+                max="1"
+                value="0"
+                id="seek"
+                aria-label="Seek in demonstration"
+                aria-valuetext="00:00"
+              />
+            </div>
+          </div>
+          <figcaption class="feature-cap">
+            <span id="main-count">01 / 06</span>
+            <div id="strips"></div>
+            <button id="prev" class="icon" aria-label="Previous demonstration">
+              <svg class="back"><use href="#arrow" /></svg></button
+            ><button id="next" class="icon" aria-label="Next demonstration">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <div class="wide feature-rule"></div>
+      <div class="wide key-story">
+        <a href="#method" class="explore-cap"
+          ><span class="cap-stack" aria-hidden="true">
+            <img src="assets/egostand/spray-bottle-1.jpg" alt="" /><img
+              src="assets/egostand/onion-1.jpg"
+              alt="" /><img src="assets/egostand/packing-tape-1.jpg" alt=""
+          /></span>
+          <span
+            ><strong>Inside the training data</strong
+            ><small>Explore 31 annotated interactions</small></span
+          ><svg><use href="#arrow" /></svg
+        ></a>
+        <a href="#paired"
+          ><strong>13.17% <i>→</i> 55.34%</strong><small>Paired hand selection on EgoDex</small
+          ><svg><use href="#arrow" /></svg
+        ></a>
+        <a href="#results"
+          ><strong>66.7% <i>success</i></strong
+          ><small>Six real-world tasks after RL</small><svg><use href="#arrow" /></svg
+        ></a>
+      </div>
+      <div class="wide publication">
+        <aside aria-label="Table of contents">
+          <div class="aside-inner">
+            <h2>Contents</h2>
+            <a href="#demos"><span>I.</span> Real-world demos</a>
+            <a href="#method"><span>II.</span> Interaction captions</a>
+            <a href="#data"><span>III.</span> Data curation</a>
+            <a href="#policy"><span>IV.</span> Model &amp; training</a>
+            <a href="#paired"><span>V.</span> Instruction following</a>
+            <a href="#results"><span>VI.</span> Results</a>
+            <a href="#team"><span>VII.</span> Primotion Team</a>
+            <a href="#citation"><span>VIII.</span> BibTeX</a>
+            <a class="backtop" href="#top">Back to top ↑</a>
+          </div>
+        </aside>
+        <article>
+          <section id="demos" aria-labelledby="demoTitle">
+            <div class="chapter">
+              <h2 id="demoTitle"><span>I.</span> Real-world demonstrations</h2>
+              <div class="count" id="demo-count">11 clips</div>
+            </div>
+            <p class="lede">
+              Paidex controls a dual-arm Tianji robot with a Wuji Hand 2 on each arm. An overhead
+              camera captures the workspace, while two wrist cameras follow the hands. In pen
+              capping, the two hands must bring a narrow barrel and cap onto the same axis. For milk
+              tea packing, the cup must stay seated in its sleeve as it clears the rim of the bag.
+              The hands then bring the two sides of the bag together.
+            </p>
+            <div class="tabs" id="categories" role="group" aria-label="Filter demonstrations">
+              <button aria-pressed="true" data-filter="all">All tasks</button
+              ><button aria-pressed="false" data-filter="precision">Precision</button
+              ><button aria-pressed="false" data-filter="bimanual">Bimanual</button
+              ><button aria-pressed="false" data-filter="sequential">Multi-stage</button>
+            </div>
+            <div class="gallery" id="gallery"></div>
+            <div class="after-gallery">
+              <button id="compare-trials" class="under" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="8" height="14" rx="1"/><rect x="14" y="5" width="8" height="14" rx="1"/></svg>Compare trials</button>
+              <button class="under" id="show-more">View all clips <span>+</span></button>
+            </div>
+            <p class="note film-note">
+              Clips open at a key moment, usually at 2× speed. Select <em>From start</em> to watch the whole trial
+              at 1×, or <em>Close-up</em> to follow the object.
+              The success rates summarize ten trials per policy and task.
+            </p>
+            <details class="explain media-info">
+              <summary>How the recordings are presented <span>+</span></summary>
+              <p>
+                The ten recordings show physical trials. The two milk tea clips
+                open at different points in the same trial. We stabilize handheld footage,
+                balance exposure, clean the background and enhance fine detail. Six source videos
+                were recorded at 1080p and four at 720p. All play here at 1080p. The homepage edits skip pauses and show the playback speed for each step.
+                The pointers highlight objects for the viewer. Full trial opens the corresponding
+                moment in the continuous recording. Select From start for the original timing.
+              </p>
+            </details>
+          </section>
+          <section id="method" aria-labelledby="cap-heading">
+            <div class="chapter cap-head">
+              <h2 id="cap-heading"><span>II.</span> Dense Interaction Captions</h2>
+              <button class="library-open" aria-haspopup="dialog" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" />
+                </svg>
+                Browse all 31
+              </button>
+            </div>
+            <p class="lede">
+              A task tells us what to accomplish. A caption records which hand holds the object,
+              where the fingers make contact and what changes over the next few seconds.
+            </p>
+            <div
+              class="caption-studio"
+              id="captions"
+              aria-label="EgoStand caption explorer"
+              role="region"
+            >
+              <div class="roll-nav">
+                <button
+                  type="button"
+                  class="rail-arrow"
+                  id="roll-back"
+                  aria-label="Previous recordings"
+                >
+                  <svg class="back"><use href="#arrow" /></svg>
+                </button>
+                <div id="roll" aria-label="Choose a recording" role="group"></div>
+                <button
+                  type="button"
+                  class="rail-arrow"
+                  id="roll-next"
+                  aria-label="More recordings"
+                >
+                  <svg><use href="#arrow" /></svg>
+                </button>
+              </div>
+              <div class="folio" id="folio">
+                <div class="cap-left">
+                  <div class="cap-frame">
+                    <video
+                      id="cap-film"
+                      playsinline
+                      muted
+                      preload="metadata"
+                      width="960"
+                      height="728"
+                      aria-label="First-person view of the selected interaction"
+                    ></video>
+                    <canvas id="cap-pose" width="960" height="728" aria-hidden="true"></canvas>
+                    <div class="cap-overlay">
+                      <span id="clip-id"></span>
+                      <button id="cap-motion" type="button" aria-haspopup="dialog" title="Replay the recording beside the 3D hand tracks">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10L12 22l9.2-5V7L12 2ZM3 7l9 5 9-5M12 12v10"/></svg>3D replay
+                      </button>
+                      <button type="button" id="cap-track" title="Show projected hand joints" aria-pressed="false" aria-label="Show projected hand joints">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 17 12 6l7 11M5 17h14" /><circle cx="5" cy="17" r="3"/><circle cx="12" cy="6" r="3"/><circle cx="19" cy="17" r="3"/></svg>
+                        Hand tracks
+                      </button>
+                    </div>
+                    <div class="cap-transport">
+                      <button class="cap-play" id="cap-play" aria-label="Play interaction">
+                        <svg><use href="#play" /></svg>
+                      </button>
+                      <output id="cap-clock" aria-live="off"></output>
+                      <button id="cap-rate" aria-label="Change playback speed">1×</button>
+                      <button id="cap-expand" aria-label="Enlarge recording">
+                        <svg><use href="#expand" /></svg>
+                      </button>
+                    </div>
+                    <div class="cap-ruler">
+                      <div id="intervals" aria-hidden="true"></div>
+                      <input
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.001"
+                        value="0"
+                        id="cap-seek"
+                        aria-label="Seek within this interaction"
+                      />
+                    </div>
+                  </div>
+                  <div class="cap-title">
+                    <h3 id="cap-name"></h3>
+                    <button
+                      id="cap-loop"
+                      aria-pressed="true"
+                      title="Loop the selected segment or advance to the next example"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="m15 2 4 4-4 4M19 6H7a4 4 0 0 0-4 4v2m6 10-4-4 4-4m-4 4h12a4 4 0 0 0 4-4v-2"
+                        /></svg
+                      ><span>Loop segment</span>
+                    </button>
+                  </div>
+                  <div id="cap-scenes" role="group" aria-label="Choose an interaction"></div>
+                  <div class="guide-block">
+                    <div class="guide-head">
+                      <b>Inspect a frame</b>
+                      <button id="step-back" aria-label="Previous frame" title="Previous frame"><svg class="back"><use href="#arrow"/></svg></button>
+                      <output id="frame-position" aria-live="off"></output>
+                      <button id="step-next" aria-label="Next frame" title="Next frame"><svg><use href="#arrow"/></svg></button>
+                    </div>
+                    <div id="frame-guide" role="group" aria-label="Pause on a selected frame"></div>
+                  </div>
+                  <div class="wrist-panel" id="wrist-panel" aria-label="Wrist motion measured from recorded hand poses">
+                    <div class="wrist-heading">
+                      <b>Wrist displacement</b>
+                      <span class="wrist-left">L <output id="trace-left">—</output></span>
+                      <span class="wrist-right">R <output id="trace-right">—</output></span>
+                    </div>
+                    <div class="trace-track">
+                      <svg id="wrist-chart" viewBox="0 0 420 90" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="trace-grid" d="M0 5H420 M0 45H420 M0 85H420"></path>
+                        <path id="wrist-l" class="trace-line"></path>
+                        <path id="wrist-r" class="trace-line"></path>
+                        <path id="trace-hair" d="M0 0V90"></path>
+                        <circle id="trace-l" r="4"></circle><circle id="trace-r" r="4"></circle>
+                      </svg>
+                      <input type="range" aria-label="Seek using the wrist displacement plot" id="trace-seek" min="0" step="1" value="0" max="1" />
+                    </div>
+                    <div class="trace-axis"><span>0 s</span><span id="trace-max"></span><span id="trace-time"></span></div>
+                  </div>
+                </div>
+                <div class="cap-right">
+                  <div class="transcript-title">
+                    <span id="cap-id" class="micro"></span><span id="cap-duration"></span>
+                    <button
+                      id="cap-copy"
+                      aria-label="Copy original caption"
+                      title="Copy original caption"
+                    >
+                      <svg><use href="#copy" /></svg><span>Copy</span>
+                    </button>
+                  </div>
+                  <dl id="transcript">
+                    <dt>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="3" />
+                        <circle cx="9" cy="9" r="1.5" />
+                        <path d="m4 17 5-4 3 2 4-5 5 6" /></svg
+                      >Scene
+                    </dt>
+                    <dd id="field-scene"></dd>
+                    <dt><span>L</span>Left hand</dt>
+                    <dd id="field-left"></dd>
+                    <dt><span>R</span>Right hand</dt>
+                    <dd id="field-right"></dd>
+                  </dl>
+                  <div class="cap-end">
+                    <span id="cap-words"></span><span id="cap-status" role="status"></span
+                    ><button
+                      id="cap-focus"
+                      aria-pressed="true"
+                      aria-label="Highlight hand actions"
+                      title="Toggle key phrases"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 3l6 6-10 10H5v-6ZM5 18l-2 3h6m2-14 6 6" /></svg
+                      >Highlights</button
+                    ><button id="read-prev" aria-label="Previous caption">
+                      <svg class="back"><use href="#arrow" /></svg></button
+                    ><button id="read-next" aria-label="Next caption">
+                      <svg><use href="#arrow" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="cap-note">
+                <span>25 EgoStand recordings · 31 segments</span
+                ><button class="library-open" aria-haspopup="dialog">
+                  Search captions
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="10" cy="10" r="7" />
+                    <path d="m15 15 6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <p class="note cap-provenance">
+              <strong>150–271 words per segment.</strong> The scene and both hand descriptions are
+              reproduced in full from the model annotations. Select a thumbnail to pause on that frame.
+              We added the titles, bookmarks and highlights for navigation.
+              Select <strong>Hand tracks</strong> to see the estimated joints projected onto each
+              frame. Drag the chart to inspect how far each wrist has moved in 3D from its starting
+              position. The tracks come from EgoStand and were not inputs to the captioning model.
+            </p>
+            <h3>How do two hands share a task?</h3>
+            <p>
+              When refilling a spray bottle, the left hand
+              <button class="jump-annotation" data-go="spray-bottle" data-at="0">steadies the bottle</button>
+              while the right hand inserts the funnel. Later the left thumb and index finger
+              <button class="jump-annotation" data-go="spray-bottle" data-at="1">pinch the funnel rim</button>
+              as the right hand tilts the jar. The estimated distance between the left thumb and
+              index fingertips changes with the grip. Its median falls from <strong>55.1 mm</strong>
+              while placing the funnel to <strong>6.5 mm</strong> during the pour.
+              <button id="compare-grip" class="jump-annotation" aria-haspopup="dialog">Compare both in 3D ↗</button>
+            </p>
+            <div class="method-steps">
+              <div>
+                <span>01 &nbsp; / &nbsp; Whole video</span><b>Identify the task</b>
+                <p>
+                  Qwen3.8-27B reads a sparse set of first-person RGB frames to identify the goal and
+                  the main stages of the demonstration.
+                </p>
+              </div>
+              <div>
+                <span>02 &nbsp; / &nbsp; Up to 8 s</span><b>Locate the interaction</b>
+                <p>
+                  At one frame per second, the model looks for a change in action, target or
+                  contact. It describes the initial scene and follows each hand separately.
+                </p>
+              </div>
+              <div>
+                <span>03 &nbsp; / &nbsp; 32 steps</span><b>Pair text with motion</b>
+                <p>
+                  We pair the caption active at the observation with the next 32 action frames.
+                  Adjacent segments may jointly cover the motion, provided there are no gaps.
+                </p>
+              </div>
+            </div>
+            <div class="implementation" aria-label="Data preparation guides">
+              <span>Implementation</span>
+              <a href="https://github.com/primotion-ai/Paidex/blob/main/data/README.md#filter-and-pack" target="_blank" rel="noopener">Filter and pack<span aria-hidden="true"> ↗</span></a>
+              <a href="https://github.com/primotion-ai/Paidex/blob/main/data/README.md#qwen-annotation" target="_blank" rel="noopener">Relabel videos<span aria-hidden="true"> ↗</span></a>
+              <a href="https://github.com/primotion-ai/Paidex/blob/main/data/README.md#align-and-sample" target="_blank" rel="noopener">Align captions<span aria-hidden="true"> ↗</span></a>
+            </div>
+          </section>
+          <section id="data" aria-labelledby="curation-title">
+            <div class="chapter">
+              <h2 id="curation-title"><span>III.</span> Data curation</h2>
+              <span class="count">EgoStand · 4 recordings</span>
+            </div>
+            <p class="lede">
+              One second of unreliable tracking can spoil several overlapping examples. We test each
+              action window separately, which lets us keep the useful motion on either side.
+            </p>
+            <div class="gates" aria-label="Screening examples" role="group">
+              <div class="path-head">
+                <span class="micro">From footage to training sample</span>
+                <button id="walk-toggle" aria-pressed="false">
+                  <svg aria-hidden="true"><use href="#play" /></svg><span>Play walkthrough</span>
+                </button>
+              </div>
+              <div id="gate-list" role="group" aria-label="Select a screening check"></div>
+              <div class="evidence-spread">
+                <div>
+                  <div class="inspect-frame" id="gate-frame">
+                    <video
+                      width="960"
+                      height="728"
+                      playsinline
+                      muted
+                      preload="metadata"
+                      id="gate-movie"
+                      aria-label="Example recording"
+                    ></video>
+                    <svg aria-hidden="true" id="gate-bones" viewBox="0 0 960 728"></svg>
+                    <span class="g-source" id="gate-label"></span>
+                    <span class="g-index" id="frame-number"></span
+                    ><span class="g-live"
+                      ><span id="gate-live-label"></span> <b id="gate-live"></b
+                    ></span>
+                  </div>
+                  <div class="g-transport">
+                    <button class="g-play" id="gate-play" aria-label="Play clip">
+                      <svg><use href="#play" /></svg>
+                    </button>
+                    <input
+                      type="range"
+                      aria-label="Inspect frame"
+                      min="0"
+                      max="32"
+                      step="1"
+                      id="gate-range"
+                      value="0"
+                    />
+                    <button id="gate-speed" title="Playback speed">0.5×</button>
+                    <button
+                      id="tracks-mode"
+                      aria-pressed="true"
+                      title="Show the recorded hand keypoints"
+                    >
+                      <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M6 15 10 8l7 6m-9 3 8-1" />
+                        <circle cx="11" cy="6" r="2.4" />
+                        <circle cx="18" cy="15" r="2.4" />
+                        <circle cx="5" cy="17" r="2.4" /></svg
+                      >Tracks
+                    </button>
+                  </div>
+                </div>
+                <div class="gate-readout">
+                  <div class="reading-meta">
+                    <span class="micro" id="gate-step"></span><span id="gate-decision"></span>
+                  </div>
+                  <h3 id="gate-caption"></h3>
+                  <p id="gate-detail"></p>
+                  <div class="gate-fact"><b id="observed"></b><span id="gate-rule"></span></div>
+                  <div id="gate-chart"></div>
+                  <div class="gate-jump">
+                    <button id="gate-back" aria-label="Previous check">
+                      <svg class="back"><use href="#arrow" /></svg>
+                    </button>
+                    <button id="gate-next">
+                      <span>Next check</span><svg><use href="#arrow" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="g-foot">
+                <span id="g-legend"><b>Left hand</b><b>Right hand</b></span
+                ><span id="g-hint"></span>
+              </div>
+            </div>
+            <p class="note proof-note">
+              Each check uses a recorded example. The colored lines project the recorded 3D tracks
+              into the camera view. A flag concerns the data, even when the underlying motion looks
+              plausible.
+            </p>
+            <div class="ledger-summary">
+              <h3>How much of one recording survives?</h3>
+              <p>
+                In 87.2 seconds at the sink, we sample a new starting point every 0.2 seconds. Of
+                the 437 candidates, 345 pass the motion and validity checks. The marks below show
+                exactly where the other 92 fail.
+              </p>
+              <div class="ledger-line">
+                <span>0 s</span><span class="ledger-kept">345 kept</span
+                ><span class="ledger-dropped">92 rejected</span><span>87.2 s</span>
+              </div>
+              <div class="barcode" id="overview-code"></div>
+              <div class="inspect-controls">
+                <button id="open-ledger" aria-haspopup="dialog">
+                  <svg aria-hidden="true"><use href="#expand" /></svg>Inspect all 437 windows
+                </button>
+                <a href="assets/screening/window-log.csv" download="Paidex-EgoStand-Sink.csv"
+                  >Window log ↓</a
+                >
+              </div>
+            </div>
+            <details class="explain">
+              <summary>Screening across the three datasets <span>+</span></summary>
+              <p>
+                We apply the checks to EgoScale, EgoStand and Human100K. In the paper’s overall
+                estimate, <strong>60.92% of candidate sequences</strong> pass. We count each failure
+                only at the first check it triggers. The final caption coverage estimates use
+                labeled video time.
+              </p>
+              <button class="diagram" data-zoom="Data curation and caption alignment">
+                <img
+                  loading="lazy"
+                  src="assets/figures/curation.png"
+                  alt="Source durations, screening thresholds and cumulative retention estimates from Figure 3"
+                />
+              </button>
+            </details>
+            <div class="align-study" id="alignment">
+              <h3>Which caption goes with the next 32 steps?</h3>
+              <p>
+                The left hand lets go of the bubble wrap and reaches for another tray. The caption changes
+                at <strong>103.767 s</strong>. If the observation falls just before that change,
+                most of the future motion can belong to the next interaction.
+              </p>
+              <div class="align-workbench" aria-label="Replay caption alignment on recorded motion" role="group">
+                <div class="align-top">
+                  <b>Choose the observation</b>
+                  <div role="group" aria-label="Starting time presets">
+                    <button type="button" data-window-start="103.6" aria-pressed="true">Before the change</button>
+                    <button type="button" data-window-start="103.8" aria-pressed="false">After</button>
+                  </div>
+                </div>
+                <div class="align-clock">
+                  <div class="align-tape" aria-hidden="true">
+                    <span><b>A &nbsp; Wrap</b></span><span><b>B &nbsp; Cover</b></span>
+                    <i class="align-active-window"><i></i></i>
+                  </div>
+                  <input id="align-start" type="range" min="0" max="26" step="1" value="16"
+                    aria-label="Change observation time in steps of 0.2 seconds">
+                  <div class="align-stamps" aria-hidden="true">
+                    <span>100.25 s</span><span>103.767 s</span><span>106.767 s</span>
+                  </div>
+                </div>
+                <div class="align-grid">
+                  <div>
+                    <div class="align-frame">
+                      <video id="align-film" width="960" height="728" playsinline muted preload="none"
+                        src="assets/screening/packaging.mp4" poster="assets/screening/packaging.jpg"
+                        aria-label="First-person recording of wrapping an item and covering it with a foam tray"></video>
+                      <span id="align-tag">A · Observation</span>
+                      <output id="align-seconds" aria-live="off">103.600 s</output>
+                    </div>
+                    <div class="align-transport">
+                      <button type="button" id="align-play" aria-label="Play the action window"><svg aria-hidden="true"><use href="#play"/></svg></button>
+                      <output id="align-counter" aria-live="off">00 / 32</output>
+                      <input id="align-step" type="range" min="0" max="32" value="0" step="1"
+                        aria-label="Inspect a step of this window">
+                      <button type="button" id="align-rate" title="Change playback speed">0.25×</button>
+                    </div>
+                  </div>
+                  <div class="align-prompt">
+                    <div class="align-head">
+                      <span id="align-source" class="micro">Input caption A</span>
+                      <span id="align-at">103.600 s</span>
+                    </div>
+                    <h4 id="align-title">Wrapping the item</h4>
+                    <div class="align-options" role="group" aria-label="Caption field">
+                      <button type="button" aria-pressed="true" data-align="left_hand">Left hand</button>
+                      <button type="button" aria-pressed="false" data-align="right_hand">Right hand</button>
+                      <button type="button" aria-pressed="false" data-align="scene">Scene</button>
+                    </div>
+                    <p id="align-exact"></p>
+                    <button class="jump-annotation" id="align-caption" data-go="packaging" data-at="0">Read all 182 words ↗</button>
+                  </div>
+                </div>
+                <div class="align-split" aria-hidden="true"></div>
+                <p class="align-summary" aria-live="polite"></p>
+              </div>
+              <p class="note align-credit">
+                This replay applies the alignment rule to two consecutive EgoStand captions.
+                Drag the outlined window in 0.2 s increments. Each observation pairs with the
+                following 32 frames at 30 Hz. <a href="assets/screening/alignment.csv" download="Paidex-caption-alignment.csv">All 27 windows ↓</a>
+              </p>
+            </div>
+          </section>
+
+          <section id="policy">
+            <h2><span>IV.</span> Model &amp; training</h2>
+            <p class="lede">
+              During human pretraining, Paidex takes a single egocentric image, the current hand state, and a language prompt.
+              It predicts a coordinated sequence of wrist, finger, and head movements.
+            </p>
+            <button class="diagram" data-zoom="Paidex architecture">
+              <img
+                loading="lazy"
+                width="1830"
+                height="924"
+                src="assets/figures/architecture.png"
+                alt="Four action tokenizers supervise the Qwen3.5 backbone. The continuous action expert generates trajectories by flow matching."
+              />
+            </button>
+            <h3>Separating hand motion from camera motion</h3>
+            <p>
+              The left hand rests on the edge of the sink while the right hand scrubs.
+              As the demonstrator turns, the left wrist moves across the image. How much of that
+              motion belongs to the hand?
+            </p>
+            <figure class="reference-demo" id="viewpoint" aria-label="One recorded training window in two coordinate frames">
+              <div class="reference-header">
+                <div><b>One observation, 32 steps</b><span>EgoStand · 77.60–78.67 s</span></div>
+                <button type="button" id="reference-peak">Inspect step 20 <svg><use href="#arrow"/></svg></button>
+              </div>
+              <div class="reference-grid">
+                <div class="reference-panel">
+                  <div class="reference-view">
+                    <video muted playsinline preload="none" width="960" height="728" id="reference-video"
+                      src="assets/observation/sink-view.mp4" poster="assets/observation/sink-view.jpg"
+                      aria-label="First-person footage of scrubbing a sink with both hands tracked"></video>
+                    <canvas width="960" height="728" id="moving-view" aria-hidden="true"></canvas>
+                    <span>Moving camera</span>
+                  </div>
+                  <div class="read-motion"><span>Left wrist in video</span><output id="image-delta" aria-live="off">0 px</output></div>
+                </div>
+                <div class="reference-panel">
+                  <div class="reference-view fixed-view">
+                    <canvas width="960" height="728" id="fixed-view" role="img"
+                      aria-label="Recorded hand targets projected into the camera at step zero"></canvas>
+                    <span>Observation frame</span>
+                    <button type="button" id="reference-angle" aria-pressed="false" title="Inspect the recorded trajectories from another angle">
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5"/></svg>
+                      <span>3D view</span>
+                    </button>
+                  </div>
+                  <div class="read-motion"><span id="fixed-unit">Left wrist, reprojected</span><output id="fixed-delta" aria-live="off">0 px</output></div>
+                </div>
+              </div>
+              <div class="reference-tools">
+                <button type="button" id="reference-play" aria-label="Play the 32 steps"><svg><use href="#play"/></svg></button>
+                <output id="reference-count" aria-live="off">00 / 32</output>
+                <input id="reference-seek" type="range" min="0" max="32" value="0" step="1" aria-label="Action step">
+                <button type="button" id="reference-rate" aria-label="Change replay speed">0.25×</button>
+                <a href="assets/observation/wrist.csv" download="Paidex-wrist-displacement.csv" aria-label="Download the 33 wrist measurements as CSV" title="Download measurements">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSV
+                </a>
+              </div>
+              <figcaption>
+                <div class="reference-stats">
+                  <span>Left wrist<b id="reference-distance">0.0 mm</b></span>
+                  <span>Head translation<b id="reference-head">0.0 cm</b></span>
+                  <span>Head rotation<b id="reference-turn">0.0°</b></span>
+                </div>
+                <p>Both views use the same recorded poses. Pixel shifts refer to the 960 × 728
+                  frames before zooming. The right panel shows the training targets.</p>
+              </figcaption>
+            </figure>
+            <p>
+              At step 20, the left wrist has shifted <strong>79 pixels</strong> in the video,
+              yet its estimated 3D displacement is only <strong>4.6 mm</strong>. Projecting the
+              same point back into the original camera view reduces the image shift to 6 pixels.
+              Paidex represents all 21 keypoints per hand in that fixed frame and predicts
+              head motion separately.
+            </p>
+            <p>
+              Over this window the camera moves 7.3 cm and turns 9.3°. Limits of 3 cm and 5° would
+              exclude it. Increasing the limits to 20 cm and 20° lets us keep
+              <strong>65.76% more pretraining examples</strong> across the training data.
+              <a class="reference-paper" href="Paidex.pdf#page=6" target="_blank" rel="noopener">Table 2 ↗</a>
+            </p>
+            <div class="parallel">
+              <div>
+                <h3>Learning from human motion</h3>
+                <p>
+                  The backbone learns to predict discrete wrist and finger tokens. A second
+                  objective trains the action expert to generate continuous motion. At inference,
+                  the expert uses the backbone’s features directly, without decoding action tokens.
+                </p>
+              </div>
+              <div>
+                <h3>Learning from robot rollouts</h3>
+                <p>
+                  A successful rollout can include a missed grasp and a recovery. Our progress
+                  model, Yuheng, scores the change in task progress across each segment. We use
+                  those gains to select and weight segments for the next policy update.
+                </p>
+              </div>
+            </div>
+            <details class="explain">
+              <summary>Compare the 2B, 4B and 9B models <span>+</span></summary>
+              <p>
+                The three variants share the same action expert width. The 4B and 9B variants each
+                have 32 layers, with a wider backbone in the 9B variant. Each total counts the
+                vision-language backbone and the action expert together.
+              </p>
+              <div
+                class="result-table"
+                role="region"
+                tabindex="0"
+                aria-label="Model configurations"
+              >
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Model</th>
+                      <th>Layers</th>
+                      <th>VLM width</th>
+                      <th>Backbone</th>
+                      <th>Action expert</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>Paidex-2B</th>
+                      <td>24</td>
+                      <td>2,048</td>
+                      <td>2.28B</td>
+                      <td>512M</td>
+                      <td>2.80B</td>
+                    </tr>
+                    <tr>
+                      <th>Paidex-4B</th>
+                      <td>32</td>
+                      <td>2,560</td>
+                      <td>4.62B</td>
+                      <td>714M</td>
+                      <td>5.34B</td>
+                    </tr>
+                    <tr>
+                      <th>Paidex-9B</th>
+                      <td>32</td>
+                      <td>4,096</td>
+                      <td>9.68B</td>
+                      <td>815M</td>
+                      <td>10.51B</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="note">
+                All three action experts have a hidden dimension of 1,024.
+                <a href="#checkpoints" id="base-models">Model weights ↓</a> &nbsp; 
+                <a href="Paidex.pdf#page=3" target="_blank" rel="noopener"
+                  >Table 1 in the paper ↗</a
+                >
+              </p>
+            </details>
+            <details class="explain">
+              <summary>Progress-guided policy updates with Yuheng <span>+</span></summary>
+              <p>
+                A robot can miss a test tube, recover and still finish the task. Yuheng compares the
+                frames before and after a segment with reference keyframes. We subtract an
+                uncertainty penalty from each progress estimate and take the difference. Segments
+                with larger positive gains receive more weight in the next round of training. Yuheng
+                runs offline.
+              </p>
+              <button class="diagram small" data-zoom="Progress-guided policy updates">
+                <img
+                  loading="lazy"
+                  src="assets/figures/yuheng.png"
+                  alt="Yuheng compares test tube handling with reference keyframes and weights the segments that advance the task."
+                />
+              </button>
+            </details>
+          </section>
+          <section id="paired">
+            <h2><span>V.</span> Instruction following</h2>
+            <p class="lede">
+              Keep the scene, hand positions and sampling noise fixed. Change just the target
+              or the requested hand. Does the predicted reach change with the instruction?
+            </p>
+            <div class="reach-study" id="paired-test" role="region" aria-label="Matched EgoDex predictions">
+              <div id="pair-scenes" role="group" aria-label="Choose the initial scene"></div>
+              <div class="pair-board">
+                <div class="pair-title">
+                  <div>
+                    <span class="micro">EgoDex · Open loop</span>
+                    <h3 id="pair-comparison">Same hand, different targets</h3>
+                  </div>
+                  <div class="pair-hands" role="group" aria-label="Hold one hand fixed">
+                    <button data-hand="left" type="button" aria-pressed="false">Left hand</button>
+                    <button data-hand="right" type="button" aria-pressed="true">Right hand</button>
+                  </div>
+                </div>
+                <div id="pair-frames">
+                  <div class="pair-frame">
+                    <div class="pair-image">
+                      <img alt="" width="960" height="540" loading="lazy"/>
+                      <svg role="img" viewBox="0 0 960 540" aria-label="First prediction"></svg>
+                    </div>
+                    <div class="pair-sentence"><span>A</span><div></div></div>
+                  </div>
+                  <div class="pair-frame">
+                    <div class="pair-image">
+                      <img alt="" width="960" height="540" loading="lazy"/>
+                      <svg role="img" viewBox="0 0 960 540" aria-label="Second prediction"></svg>
+                    </div>
+                    <div class="pair-sentence"><span>B</span><div></div></div>
+                  </div>
+                </div>
+                <div class="pair-time">
+                  <button id="replay-pair" aria-label="Replay both predictions"><svg><use href="#play"/></svg></button>
+                  <output id="pair-position" aria-live="off">32 / 32</output>
+                  <input id="pair-time" type="range" min="0" max="32" step="1" value="32" aria-label="Prediction step"/>
+                  <button id="pair-speed" aria-label="Change prediction speed">0.25×</button>
+                  <label><input type="checkbox" id="pair-pose" checked>Hand pose</label>
+                </div>
+                <div class="pair-bottom">
+                  <div>
+                    <span>Matched seed</span>
+                    <div class="seed-choice" role="group" aria-label="Select a matched seed"></div>
+                  </div>
+                  <div class="pair-verdict" role="status">
+                    <strong id="pair-status"></strong><span id="pair-tally"></span>
+                  </div>
+                </div>
+                <details class="reach-detail">
+                  <summary>Read the instructions and scores <span>+</span></summary>
+                  <div class="reach-instructions"></div>
+                  <p id="pair-criterion"></p>
+                  <div class="pair-score-scroll" role="region" aria-label="Values for this seed" tabindex="0">
+                    <table id="pair-metrics"></table>
+                  </div>
+                </details>
+              </div>
+              <p class="note">
+                Each line tracks the centroid of five predicted fingertips for one hand over
+                32 steps. White corners mark the requested object. These are model predictions
+                over a fixed image. Scores refer to the selected pair, with four matched seeds.
+              </p>
+            </div>
+            <p>
+              A pair passes only if both instructions are followed with the same sampling noise.
+              In <button class="reach-link" data-pair-hand="right">the two-pen scene</button>,
+              the right hand passes the target test on all four seeds. With
+              <button class="reach-link" data-pair-hand="left">the left hand</button>,
+              only one seed passes. The same scene can expose a failure that a single
+              successful reach would hide.
+            </p>
+            <div class="comparison">
+              <div class="comparison-title">
+                <h3>How much do dense captions help?</h3>
+                <p>
+                  We trained two policies on the same human movements and changed only the captions.
+                  Switch the prompt format to compare their paired pass rates on EgoDex.
+                </p>
+              </div>
+              <div
+                class="tabs"
+                id="prompt-toggle"
+                role="group"
+                aria-label="Inference prompt format"
+              >
+                <button aria-pressed="true" data-format="dense">Dense prompts</button>
+                <button aria-pressed="false" data-format="task">Task-level prompts</button>
+              </div>
+              <div class="bar-legend">
+                <span>Task-level training</span><span>Dense training</span>
+              </div>
+              <div id="caption-results" aria-live="polite"></div>
+              <p class="note">
+                Paired pass rates (%) averaged over four matched seeds.
+                <a href="Paidex.pdf#page=10" target="_blank" rel="noopener"
+                  >Table 4 in the paper ↗</a
+                >
+              </p>
+            </div>
+            <p>
+              With dense prompts at evaluation, switching the training captions from task-level to
+              dense raises paired hand selection from <strong>13.17% to 55.34%</strong>. Target selection
+              rises from <strong>10.47% to 25.57%</strong>. Here the hand must also move toward
+              the requested object when another is within reach.
+            </p>
+            <details class="explain" id="prompt-order">
+              <summary>Does the order of the sentences matter? <span aria-hidden="true">+</span></summary>
+              <p>
+                If the left hand always comes first, a policy could use the position of the
+                verb to decide which hand should move. We tested this by moving entire
+                descriptions while keeping every word intact.
+              </p>
+              <div class="order-example">
+                <div class="order-context">
+                  <img src="assets/reaches/bowl.jpg" width="960" height="540" loading="lazy"
+                    alt="Two empty hands facing a blue bowl and a pink frame." />
+                  <div>
+                    <span>EgoDex &nbsp; / &nbsp; Example</span>
+                    <strong>Lift the blue bowl with the right hand.</strong>
+                    <button type="button" id="reorder" aria-controls="order-fields" aria-pressed="false">
+                      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m2 6 4-4 4 4M6 2v14m4-2 4 4 4-4m-4 4V4"/></svg>
+                      <span>Reorder prompt</span>
+                    </button>
+                  </div>
+                </div>
+                <ol id="order-fields" aria-live="polite" aria-atomic="true">
+                    <li><b>Scene</b><span><mark>The visible workspace contains blue bowl on table</mark>; pink rectangular object on table. The left hand is initially empty and is not holding an object. The right hand is initially empty and is not holding an object.</span></li>
+                    <li><b>Left hand</b><span>The left hand is initially empty and is not holding an object. <mark>The left hand remains still throughout the action</mark>, maintaining its initial position and existing grasp state.</span></li>
+                    <li><b>Right hand</b><span>The right hand is initially empty and is not holding an object. <mark>The right hand grasps and lifts the blue bowl on table</mark>. At the end of this action, the right hand is holding the blue bowl on table in a lifted position.</span></li>
+                </ol>
+              </div>
+              <div class="order-heading">
+                <h4>Paired pass rate on EgoDex</h4>
+                <div class="order-switch" role="group" aria-label="Choose a paired test">
+                  <button data-score="target" aria-pressed="true">Target selection</button>
+                  <button data-score="hand" aria-pressed="false">Hand selection</button>
+                </div>
+              </div>
+              <div class="order-units" aria-hidden="true">
+                <span>Training order</span><span>Fixed prompt</span><span>Shuffled prompt</span><span>Change</span>
+              </div>
+              <div id="order-scores" aria-live="polite"></div>
+              <div class="note order-outcome" id="order-outcome"></div>
+              <p class="note">
+                The example uses the original prompt fields from one observation.
+                The rates aggregate the full paired test across prompts and scenes.
+                <a href="Paidex.pdf#page=10" target="_blank" rel="noopener">Table 5 in the paper ↗</a>
+              </p>
+            </details>
+            <h3>Scaling data and model capacity</h3>
+            <p>
+              A predictor can propose several reaches and get one close to a demonstration by
+              chance. A paired test asks whether the policy changes its choice when one word
+              changes. As training scales, that distinction remains visible even when best-of-20
+              fingertip errors flatten.
+            </p>
+            <div class="tabs" id="scale-tabs" role="group" aria-label="Choose scaling experiment">
+              <button aria-pressed="true" data-plot="data-scale">Data volume</button
+              ><button aria-pressed="false" data-plot="model-scale">Model size</button>
+            </div>
+            <button class="diagram" id="scale-panel" data-zoom="Scaling data volume">
+              <img
+                id="plot"
+                loading="lazy"
+                width="1560"
+                height="545"
+                src="assets/figures/data-scale.png"
+                alt="Trajectory error and paired pass rate for four amounts of pretraining data"
+              />
+            </button>
+            <p id="plot-copy" class="note">
+              From 20,000 to 200,000 hours, paired pass rates continue to improve even as best-of-20
+              trajectory errors level off. Each run spans 15,000 steps.
+            </p>
+            <details class="explain">
+              <summary>
+                Fingertip trajectories across hands, targets and scenes <span>+</span>
+              </summary>
+              <button class="diagram" data-zoom="Fingertip trajectories across scenes">
+                <img
+                  loading="lazy"
+                  src="assets/figures/transfer.png"
+                  alt="Changes in fingertip trajectories when the requested hand, target or scene changes."
+                />
+              </button>
+              <p class="note">
+                The fourth sample from each condition, smoothed with both endpoints preserved.
+              </p>
+            </details>
+          </section>
+          <section id="results" aria-labelledby="results-title">
+            <div class="chapter results-heading">
+              <h2 id="results-title"><span>VI.</span> Results</h2>
+              <div class="display-mode" role="group" aria-label="Results view">
+                <button type="button" data-display="charts" aria-pressed="true">
+                  <svg aria-hidden="true" viewBox="0 0 20 20">
+                    <path
+                      d="M3 17V9h3v8Zm6 0V3h3v14Zm6 0V6h3v11Z"
+                      fill="currentColor"
+                      stroke="none"
+                    /></svg
+                  >Charts
+                </button>
+                <button type="button" data-display="tables" aria-pressed="false">
+                  <svg aria-hidden="true" viewBox="0 0 20 20">
+                    <rect x="2" y="3" width="16" height="14" rx="1.2" />
+                    <path d="M2 7.5h16M2 12.2h16M8 7.5V17" /></svg
+                  >Tables
+                </button>
+              </div>
+            </div>
+            <div class="scoreboard" id="scoreboard"></div>
+            <div id="table-browser" hidden></div>
+            <div class="report-key">
+              <span>pp = percentage points</span><span>pts = composite score points</span>
+            </div>
+            <p class="real-finding">
+              <strong>How many demonstrations does a task need?</strong> With ten per task, Paidex
+              averages 28.3% success on the six real-world tasks. With fifty, it reaches 53.3%.
+              Reinforcement learning then improves all six tasks, with the largest gains in trash
+              bag lifting and milk tea packing at 20 percentage points each.
+            </p>
+            <div id="checkpoints" class="resources">
+              <div class="release-heading">
+                <h3>Run Paidex</h3>
+                <div><a href="https://github.com/primotion-ai/Paidex#installation" target="_blank" rel="noopener">Installation<span aria-hidden="true"> ↗</span></a><a href="https://huggingface.co/lsy2021/Paidex/tree/main/weights" target="_blank" rel="noopener">All model files<span aria-hidden="true"> ↗</span></a></div>
+              </div>
+              <p>Each benchmark uses a separate Paidex-4B checkpoint. Select a policy for evaluation or a base model for further training.</p>
+              <div class="tabs" role="group" aria-label="Checkpoint type">
+                <button data-release="benchmarks" aria-pressed="true">Benchmark policies</button>
+                <button data-release="base" aria-pressed="false">Base models &amp; RVQ</button>
+              </div>
+              <ul data-release-group="benchmarks" aria-label="Benchmark policies">
+                  <li>
+                    <strong>HandsOn</strong><span>Core-50</span>
+                    <small>24.54 GB</small>
+                    <a href="https://github.com/primotion-ai/Paidex/blob/main/posttrain/README.md#handson" aria-label="HandsOn setup guide" target="_blank" rel="noopener">Guide<span aria-hidden="true"> ↗</span></a>
+                    <a href="https://huggingface.co/lsy2021/Paidex/tree/main/weights/handson" aria-label="HandsOn weights on Hugging Face" target="_blank" rel="noopener">Weights<span aria-hidden="true"> ↗</span></a>
+                  </li>
+                  <li>
+                    <strong>DexJoCo-X</strong><span>Training v1</span>
+                    <small>24.62 GB</small>
+                    <a href="https://github.com/primotion-ai/Paidex/blob/main/posttrain/README.md#dexjoco-x" aria-label="DexJoCo-X setup guide" target="_blank" rel="noopener">Guide<span aria-hidden="true"> ↗</span></a>
+                    <a href="https://huggingface.co/lsy2021/Paidex/tree/main/weights/dexjoco-x" aria-label="DexJoCo-X weights on Hugging Face" target="_blank" rel="noopener">Weights<span aria-hidden="true"> ↗</span></a>
+                  </li>
+                  <li>
+                    <strong>Bench2Dex</strong><span>Full</span>
+                    <small>24.42 GB</small>
+                    <a href="https://github.com/primotion-ai/Paidex/blob/main/posttrain/README.md#bench2dex" aria-label="Bench2Dex setup guide" target="_blank" rel="noopener">Guide<span aria-hidden="true"> ↗</span></a>
+                    <a href="https://huggingface.co/lsy2021/Paidex/tree/main/weights/bench2dex" aria-label="Bench2Dex weights on Hugging Face" target="_blank" rel="noopener">Weights<span aria-hidden="true"> ↗</span></a>
+                  </li>
+              </ul>
+              <ul data-release-group="base" aria-label="Base models" hidden>
+                  <li>
+                    <strong>Paidex-2B</strong><span>2.80B parameters</span>
+                    <small>6.86 GB</small>
+                    <a href="https://github.com/primotion-ai/Paidex/blob/main/pretrain/README.md#load-checkpoint" aria-label="Paidex-2B setup guide" target="_blank" rel="noopener">Guide<span aria-hidden="true"> ↗</span></a>
+                    <a href="https://huggingface.co/lsy2021/Paidex/tree/main/weights/2b" aria-label="Paidex-2B weights on Hugging Face" target="_blank" rel="noopener">Weights<span aria-hidden="true"> ↗</span></a>
+                  </li>
+                  <li>
+                    <strong>Paidex-4B</strong><span>5.34B parameters</span>
+                    <small>12.28 GB</small>
+                    <a href="https://github.com/primotion-ai/Paidex/blob/main/pretrain/README.md#load-checkpoint" aria-label="Paidex-4B setup guide" target="_blank" rel="noopener">Guide<span aria-hidden="true"> ↗</span></a>
+                    <a href="https://huggingface.co/lsy2021/Paidex/tree/main/weights/4b" aria-label="Paidex-4B weights on Hugging Face" target="_blank" rel="noopener">Weights<span aria-hidden="true"> ↗</span></a>
+                  </li>
+                  <li>
+                    <strong>Paidex-9B</strong><span>10.51B parameters</span>
+                    <small>21.33 GB</small>
+                    <a href="https://github.com/primotion-ai/Paidex/blob/main/pretrain/README.md#load-checkpoint" aria-label="Paidex-9B setup guide" target="_blank" rel="noopener">Guide<span aria-hidden="true"> ↗</span></a>
+                    <a href="https://huggingface.co/lsy2021/Paidex/tree/main/weights/9b" aria-label="Paidex-9B weights on Hugging Face" target="_blank" rel="noopener">Weights<span aria-hidden="true"> ↗</span></a>
+                  </li>
+                  <li>
+                    <strong>RVQ</strong><span>Action tokenizer</span>
+                    <small>3.63 GB</small>
+                    <a href="https://github.com/primotion-ai/Paidex/blob/main/pretrain/README.md#rvq" aria-label="RVQ setup guide" target="_blank" rel="noopener">Guide<span aria-hidden="true"> ↗</span></a>
+                    <a href="https://huggingface.co/lsy2021/Paidex/tree/main/weights/rvq" aria-label="RVQ weights on Hugging Face" target="_blank" rel="noopener">Weights<span aria-hidden="true"> ↗</span></a>
+                  </li>
+              </ul>
+              <div class="release-notes">
+                <span>File sizes refer to the weights in safetensors format.</span>
+                <details>
+                  <summary>Standalone Bench2Dex release</summary>
+                  <div><a href="https://github.com/sy-liang123/PaiDex-Bench2Dex" target="_blank" rel="noopener">Inference code<span aria-hidden="true"> ↗</span></a> · <a href="https://huggingface.co/lsy2021/PaiDex-Bench2Dex" target="_blank" rel="noopener">4B checkpoint<span aria-hidden="true"> ↗</span></a></div>
+                </details>
+              </div>
+            </div>
+          </section>
+          <section id="team">
+            <h2><span>VII.</span> Primotion Team</h2>
+            <div class="names">
+              <p>
+                <span>Shiyi Liang<sup>∗</sup></span> <span>Xinpan Meng<sup>∗</sup></span>
+                <span>Tong Lin<sup>∗</sup></span> <span>Yifan Bai<sup>∗†</sup></span>
+              </p>
+              <p>
+                <span>Zihao Liu</span> <span>Haisen He</span> <span>Siyi Lang</span>
+                <span>Zhijie Kang</span> <span>Xinyuan Chang</span> <span>Zhiheng Ma</span>
+              </p>
+            </div>
+            <p class="note">
+              <sup>∗</sup> Equal contribution &nbsp;&nbsp;&nbsp; <sup>†</sup> Project lead
+            </p>
+          </section>
+          <section id="citation">
+            <div class="chapter">
+              <h2><span>VIII.</span> BibTeX</h2>
+              <button class="under" id="copy-bib">
+                <svg><use href="#copy" /></svg><span>Copy BibTeX</span>
+              </button>
+            </div>
+            <pre><code id="citation-text">@techreport{liang2026paidex,
+  title       = {{Paidex}: Dense Interaction Caption is All You Need},
+  author      = {Liang, Shiyi and Meng, Xinpan and Lin, Tong and Bai, Yifan and
+                 Liu, Zihao and He, Haisen and Lang, Siyi and Kang, Zhijie and
+                 Chang, Xinyuan and Ma, Zhiheng},
+  institution = {Primotion},
+  year        = {2026},
+  url         = {https://primotion-ai.github.io/Paidex/}
+}</code></pre>
+            <p id="copy-status" aria-live="polite"></p>
+          </section>
+        </article>
+      </div>
+    </main>
+    <footer class="wide">
+      <a class="brand" href="#top" aria-label="Primotion, back to top"
+        ><img src="assets/figures/primotion.svg" alt="Primotion" /></a
+      ><span>© 2026 Primotion Team</span><a class="under" href="#top">Back to top ↑</a>
+    </footer>
+    <dialog id="window-browser" aria-labelledby="explore-heading">
+      <div class="audit-top">
+        <h2 id="explore-heading">At the sink <span>· EgoStand</span></h2>
+        <button class="icon" id="close-audit" aria-label="Close window inspector">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="audit-page">
+        <div class="audit-grid">
+          <div>
+            <div class="inspect-frame">
+              <video
+                id="audit-movie"
+                muted
+                playsinline
+                preload="none"
+                width="960"
+                height="728"
+                aria-label="Selected window at the kitchen sink"
+              ></video>
+              <svg aria-hidden="true" viewBox="0 0 960 728" id="audit-bones"></svg>
+              <span id="audit-time" class="g-index"></span
+              ><span id="audit-flag" class="g-source"></span>
+            </div>
+            <div class="g-transport">
+              <button class="g-play" id="audit-play" aria-label="Play selected window">
+                <svg><use href="#play" /></svg>
+              </button>
+              <input
+                type="range"
+                aria-label="Selected window frame"
+                id="audit-scrub"
+                min="0"
+                max="32"
+                step="1"
+                value="0"
+              />
+              <button id="audit-speed" title="Change playback speed">0.5×</button>
+              <button id="audit-tracks" aria-pressed="true">Tracks</button>
+            </div>
+          </div>
+          <div class="audit-right">
+            <div class="reading-meta">
+              <span id="audit-row" class="micro"></span><span id="audit-outcome"></span>
+            </div>
+            <h3 id="audit-reason"></h3>
+            <p id="audit-description"></p>
+            <dl id="audit-metrics"></dl>
+          </div>
+        </div>
+        <div class="navigate-windows">
+          <button aria-label="Previous candidate" id="audit-prev">
+            <svg class="back"><use href="#arrow" /></svg>
+          </button>
+          <div class="audit-track">
+            <div id="audit-bars" class="barcode"></div>
+            <input
+              type="range"
+              id="audit-select"
+              min="0"
+              max="436"
+              value="108"
+              aria-label="Select one of 437 candidate windows"
+            />
+          </div>
+          <button aria-label="Next candidate" id="audit-next">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <div
+          class="jump-reasons"
+          id="audit-filters"
+          role="group"
+          aria-label="Jump to the next window by result"
+        ></div>
+        <div class="audit-note">
+          Drag the marker or use the arrow keys. Each color marks the first failed check or a
+          retained window. The player shows the observation and up to 32 future frames. Track
+          validity and hand motion also use three preceding frames where available.
+        </div>
+        <p id="audit-warning" role="alert" hidden></p>
+      </div>
+    </dialog>
+
+    <dialog id="cap-library" aria-labelledby="cap-search-title">
+      <div class="library-top">
+        <div class="library-bar">
+          <h2 id="cap-search-title">Interaction captions</h2>
+          <button class="icon" id="close-library" aria-label="Close caption library">
+            <svg><use href="#close" /></svg>
+          </button>
+        </div>
+        <div class="library-filters">
+          <label class="find-phrase"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            ><input
+              type="search"
+              placeholder="Search an object, motion or contact…"
+              id="find-cap"
+              aria-label="Search original captions"
+          /></label>
+          <select id="find-field" aria-label="Search within">
+            <option value="all">All fields</option>
+            <option value="scene">Scene</option>
+            <option value="left_hand">Left hand</option>
+            <option value="right_hand">Right hand</option>
+          </select>
+          <select id="find-clip" aria-label="Filter by recording">
+            <option value="">All recordings</option>
+          </select>
+        </div>
+        <div class="cap-shortcuts" role="group" aria-label="Search common hand actions">
+          <button>pinch</button><button>rotate</button><button>release</button>
+          <button>thumb and index finger</button><button>rim</button>
+        </div>
+        <div class="query-line">
+          <span id="match-count" role="status"></span
+          ><button id="clear-query">Reset filters</button>
+        </div>
+      </div>
+      <div id="cap-matches"></div>
+    </dialog>
+    <dialog id="film-dialog" aria-labelledby="room-title">
+      <div class="library-bar">
+        <h2 id="room-title">EgoStand</h2>
+        <button type="button" id="study-switch" aria-pressed="false">3D replay</button>
+        <button class="icon" aria-label="Close enlarged recording" id="exit-room">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="study-grid">
+        <div id="screen-slot"></div>
+        <div id="hand-study" hidden>
+          <div class="orbit-viewport">
+            <canvas id="hand-orbit" width="960" height="728" tabindex="0" aria-label="3D view of estimated hand joints. Drag or use the arrow keys to rotate. Press Home to reset."></canvas>
+            <div class="orbit-tools">
+              <span>Drag to rotate</span>
+              <button id="hand-paths" aria-pressed="true">Wrist paths</button>
+              <button id="hand-reset" title="Reset viewpoint" aria-label="Reset viewpoint"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.5 8M3 4v6h6"/></svg></button>
+            </div>
+            <div class="finger-spacing">
+              <span>Thumb to index</span>
+              <b class="wrist-left">L <output id="span-left" aria-live="off">—</output></b>
+              <b class="wrist-right">R <output id="span-right" aria-live="off">—</output></b>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="study-note">
+        <span>Median fingertip distance over <b id="study-frames">—</b> frames</span>
+        <span class="wrist-left">Left <b id="median-left">—</b></span>
+        <span class="wrist-right">Right <b id="median-right">—</b></span>
+        <small>Each hand has 21 estimated joints in a fixed coordinate frame. The gap between thumb and index fingertips describes hand shape. It cannot confirm contact or grip force.</small>
+      </div>
+      <div id="room-chapters"></div>
+    </dialog>
+
+    <dialog id="results-dialog" aria-label="Benchmark details">
+      <div class="detail-controls">
+        <div class="micro">Results <span id="result-position"></span></div>
+        <button class="icon" id="close-result" type="button" aria-label="Close results">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="result-inspector"></div>
+    </dialog>
+    <dialog id="project-film" aria-labelledby="movie-name">
+      <div class="overview-heading">
+        <span class="micro">Paidex</span>
+        <h2 id="movie-name">Project film</h2>
+        <a id="save-film" href="assets/paidex.mp4" aria-label="Download project film" download="Paidex.mp4">
+          <span>Download</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        </a>
+        <button class="icon" id="exit-film" aria-label="Close project film" autofocus>
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <video id="report-film" aria-label="Paidex research overview with real robot trials, human video and projected hand motion" playsinline muted controls preload="none" width="1920" height="1080"></video>
+      <div class="overview-controls">
+        <label for="movie-story">Chapter</label>
+        <select id="movie-story" aria-label="Select film chapter"></select>
+        <button id="movie-visit" class="under" type="button">Open recording</button>
+      </div>
+    </dialog>
+    <dialog id="trials" aria-labelledby="trials-heading">
+      <div class="duet-head">
+        <h2 id="trials-heading">Compare trials</h2>
+        <div class="duet-tabs" role="group" aria-label="Compare a task">
+          <button type="button" data-trials="hang">Mug hanging</button>
+          <button type="button" data-trials="cap">Pen capping</button>
+          <button type="button" data-trials="place">Pipette</button>
+        </div>
+        <button type="button" class="icon" id="trials-close" aria-label="Close trial comparison">
+          <svg><use href="#close"/></svg>
+        </button>
+      </div>
+      <div class="duet-screen">
+        <figure>
+          <div class="duet-crop"><video width="1920" height="1080" playsinline muted preload="none"></video></div>
+          <figcaption><strong>Trial 1</strong><output aria-live="off"></output>
+            <button data-open-trial="0" aria-label="Open full recording of trial 1">Full recording <svg><use href="#ext"/></svg></button>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="duet-crop"><video width="1920" height="1080" playsinline muted preload="none"></video></div>
+          <figcaption><strong>Trial 2</strong><output aria-live="off"></output>
+            <button data-open-trial="1" aria-label="Open full recording of trial 2">Full recording <svg><use href="#ext"/></svg></button>
+          </figcaption>
+        </figure>
+        <div id="duet-loading" role="status" hidden>Loading recordings…</div>
+      </div>
+      <div class="duet-controls">
+        <button class="icon" id="duet-toggle" type="button" aria-label="Play both trials"><svg><use href="#play"/></svg></button>
+        <input aria-label="Seek in both trials" type="range" id="duet-seek" min="0" step="0.01" max="8" value="0"/>
+        <output id="duet-clock" aria-live="off"></output>
+        <select id="duet-speed" aria-label="Speed for both trials">
+          <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+        </select>
+        <button type="button" id="duet-zoom" aria-pressed="true" title="Toggle close-up for both recordings">
+          <svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></svg>
+          <span>Full view</span>
+        </button>
+      </div>
+      <div class="duet-story">
+        <div role="group" id="duet-phases" aria-label="Choose a stage to compare"></div>
+        <div>
+          <p id="duet-caption" aria-live="polite"></p>
+          <small>Two separate trials, each with its own clock.</small>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="view-title">
+      <div class="viewer-top">
+        <span id="view-title"></span>
+        <button id="duet-open" class="shot-choice" type="button" aria-label="Compare both trials" title="Compare both trials" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="8" height="14" rx="1"/><rect x="14" y="5" width="8" height="14" rx="1"/></svg><span>Compare trials</span></button>
+        <button class="icon" id="close-view" aria-label="Close">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="viewer-body"></div>
+      <div class="viewer-bottom"></div>
+    </dialog>
+  </body>
 </html>
