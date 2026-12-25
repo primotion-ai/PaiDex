@@ -14,7 +14,7 @@
   const segments = [[0,1,2,3,4],[0,5,6,7,8],[0,9,10,11,12],[0,13,14,15,16],[0,17,18,19,20],[5,9,13,17]];
   let i = 0;
   let mainHand = "right";
-  let seed = 3;
+  let seed = 2;
   let pair;
   let step=32;
   let playTimer = 0;
@@ -52,14 +52,47 @@
   function dot(p,r,color,border="white",width=2) {
     return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="'+border+'" stroke-width="'+width+'" fill="'+color+'"/>';
   }
-  function figureData(c) {
+  // Filter only display coordinates. The archived trajectories and scoring stay intact.
+  const cache = new WeakMap();
+  let position = 32;
+  function displayFrames(c) {
+    if (!cache.has(c)) cache.set(c, []);
+    const bank=cache.get(c);
+    if(bank[seed]) return bank[seed];
+    const raw=c.pose[seed].map((p,k)=>[...p,c.traces[seed][k]]);
+    const weights=[1,6,15,20,15,6,1];
+    const filtered=raw.map((row,k)=>k===0||k===32?row:row.map((point,j)=>
+      point.map((_,d)=>weights.reduce((sum,w,n)=>{
+        const r=k+n-3;
+        // Reflect around the fixed endpoints to preserve the initial and final velocities.
+        const coord=r<0?2*raw[0][j][d]-raw[-r][j][d]:
+          r>32?2*raw[32][j][d]-raw[64-r][j][d]:raw[r][j][d];
+        return sum+w*coord;
+      },0)/64)));
+    return bank[seed]=filtered;
+  }
+  function interpolated(rows,t) {
+    const k=Math.floor(t), u=t-k;
+    if(!u)return rows[k];
+    const a=rows[Math.max(0,k-1)], b=rows[k], c=rows[k+1], d=rows[Math.min(32,k+2)];
+    return b.map((p,j)=>p.map((x,h)=>{
+      const y=c[j][h],m=(y-a[j][h])/2,n=(d[j][h]-x)/2;
+      const value=x+u*(m+u*(3*(y-x)-2*m-n+u*(2*(x-y)+m+n)));
+      return Math.max(Math.min(x,y),Math.min(Math.max(x,y),value));
+    }));
+  }
+  function figureData(c,animate) {
     const [x,y,x2,y2]=c.box;
     const color=plot[c.hand];
     const corners = [[x-5,y-5,1,1],[x2+5,y-5,-1,1],[x-5,y2+5,1,-1],[x2+5,y2+5,-1,-1]];
     const lines=corners.map(([a,b,dx,dy])=>"M"+a+","+(b+dy*12)+"v"+(-dy*12)+"h"+(dx*12)).join(" ");
     let svg='<g stroke-linecap="round" stroke-linejoin="round"><path stroke="#271b10" opacity=".47" stroke-width="7" d="'+lines+'"/><path stroke="white" stroke-width="3.7" fill="none" d="'+lines+'"/>';
-    const p=c.pose[seed][step];
-    const points=c.traces[seed].slice(0,step+1);
+    const useSmooth=animate;
+    const rows=useSmooth?displayFrames(c):null;
+    const sample=useSmooth?interpolated(rows,position):null;
+    const p=sample?sample.slice(0,21):c.pose[seed][step];
+    const points=sample?rows.slice(0,Math.floor(position)+1).map(row=>row[21]):c.traces[seed].slice(0,step+1);
+    if(sample && position%1)points.push(sample[21]);
     if (pose.checked) {
       for (const chain of segments) {
         const data=chain.map(j=>p[j]);
@@ -71,14 +104,15 @@
     svg+=dot(points[0],6.5,"#fff","#2b1f16",2.6)+dot(points.at(-1),8,color,"#281e15",2.6);
     return svg+"</g>";
   }
-  function show(value) {
-    step=Math.min(32,Math.max(0,value));
+  function show(value,animate=true) {
+    position=Math.min(32,Math.max(0,value));
+    step=Math.floor(position);
     trace.value=step;
     trace.setAttribute("aria-valuetext","Step "+step+" of 32");
     id("pair-position").textContent=String(step).padStart(2,"0")+" / 32";
     pair.pair.forEach((c,j)=>{
       const layer=frames[j].querySelector("svg");
-      layer.innerHTML=figureData(c);
+      layer.innerHTML=figureData(c,animate);
       layer.setAttribute("aria-label",c.hand+" hand reaching for "+c.target.toLowerCase()+", step "+step+", seed "+(seed+1));
     });
   }
@@ -88,6 +122,7 @@
   }
   function pause() {
     if(playTimer)cancelAnimationFrame(playTimer);
+
     playTimer=0;
     playState(false);
   }
@@ -95,12 +130,13 @@
     pause();
     if (automatic && (reduced.matches||!active)) {show(32);return;}
     if (step===32) show(0);
-    lastTime=performance.now()-step*1000/(30*speed);
+    lastTime=performance.now()-position*1000/(30*speed);
     playState(true);
     const animate=now=>{
       if(document.hidden || !active || document.querySelector("dialog[open]")) return pause();
-      const k=Math.max(step,Math.floor((now-lastTime)*30*speed/1000));
-      if(step!==k)show(k);
+      const value=Math.max(0,(now-lastTime)*30*speed/1000);
+      const k=value;
+      if(position!==k)show(k,true);
       if(step>=32) return pause();
       playTimer=requestAnimationFrame(animate);
     };
@@ -117,7 +153,8 @@
     const testingHand=pair.factor==="hand";
     const yes=pair.scores[seed]==="clear_positive";
     const total=pair.scores.filter(s=>s==="clear_positive").length;
-    const message=pair.scores[seed]==="insufficient_evidence"?"Inconclusive":yes?"Both pass":"Pair failed";
+    const metric=testingHand?"Hand choice":"Reach direction";
+    const message=metric+" · A "+names[pair.pair[0].status[seed]].toLowerCase()+" / B "+names[pair.pair[1].status[seed]].toLowerCase();
     id("pair-status").textContent=message;
     id("pair-status").dataset.passed=String(yes);
     id("pair-tally").textContent="Paired passes · "+total+" of 4 seeds";
@@ -184,8 +221,8 @@
     if(autoreplay)begin(true);
   }
   replay.onclick=()=>playTimer?pause():begin();
-  trace.oninput=()=>{pause();show(+trace.value);};
-  pose.onchange=()=>show(step);
+  trace.oninput=()=>{pause();show(+trace.value,false);};
+  pose.onchange=()=>show(position,!trace.matches(":focus"));
   id("pair-speed").onclick=()=>{
     speed=speed===1?.25:speed*2;
     id("pair-speed").textContent=speed+"×";
@@ -194,7 +231,7 @@
   for(const button of all(".pair-hands button"))button.onclick=()=>select(i,button.dataset.hand);
   for(const link of document.querySelectorAll("[data-pair-hand]")){
     link.onclick=()=>{
-      seed=link.dataset.pairHand==="left"?1:3;
+      seed=link.dataset.pairHand==="left"?1:2;
       select(0,link.dataset.pairHand);
       root.scrollIntoView({block:"start"});
     };

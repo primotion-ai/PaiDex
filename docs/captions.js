@@ -55,6 +55,52 @@ const PaidexTracks = new Map();
   let chartLimit = 0;
   let sourceVersion = 0;
   let lastVideoFrame;
+  // Offsets into the verbatim hand fields, in the order of the three observed bookmarks.
+  const excerpts = {"spray-bottle-1":[["R",15,31],["R",234,47],["R",303,52]],"spray-bottle-2":[["L",94,36],["R",216,32],["R",314,54]],"onion-1":[["L",114,27],["R",251,50],["R",106,46]],"onion-2":[["L",74,35],["R",53,31],["R",88,39]],"packing-tape-1":[["R",15,47],["L",109,40],["R",182,49]],"dropper-1":[["R",71,51],["R",138,42],["R",182,55]],"dropper-2":[["L",27,51],["R",128,26],["R",307,44]],"grid-fold-1":[["L",17,38],["R",97,26],["L",198,35]],"packaging-1":[["R",153,41],["L",218,40],["L",342,44]],"packaging-2":[["L",14,43],["L",96,47],["R",203,47]],"blue-cloth-1":[["L",17,49],["L",76,48],["L",164,44]],"gift-wrap-1":[["L",62,34],["R",59,49],["R",179,41]],"screwdriver-1":[["L",75,51],["R",153,34],["R",290,44]],"eggshell-1":[["R",86,35],["R",190,38],["R",414,58]],"bag-opening-1":[["L",91,28],["R",166,33],["R",203,18]],"woven-mat-1":[["L",147,29],["R",80,48],["R",305,42]],"woven-mat-2":[["R",15,43],["L",127,20],["R",243,40]],"folded-tissue-1":[["L",14,62],["R",141,54],["R",15,36]],"grid-paper-1":[["L",87,52],["R",131,43],["R",230,33]],"gear-housing-1":[["R",15,43],["R",157,41],["R",230,32]],"drawstring-1":[["L",116,44],["R",237,37],["R",160,35]],"dish-soap-1":[["L",69,29],["R",70,47],["R",150,37]],"cable-tie-1":[["L",25,37],["R",71,29],["R",102,39]],"green-cloth-1":[["L",89,47],["R",123,34],["R",258,34]],"green-cloth-2":[["R",18,46],["L",160,24],["L",249,37]],"cardboard-box-1":[["L",27,63],["R",141,39],["L",231,33]],"steel-bowls-1":[["L",27,48],["L",109,40],["R",186,39]],"tea-leaves-1":[["R",81,34],["L",181,71],["L",405,44]],"white-scoop-1":[["L",172,35],["R",146,41],["R",285,31]],"sorting-cloths-1":[["L",14,39],["L",197,31],["R",312,39]],"packing-a-cap-1":[["R",15,32],["L",105,27],["L",217,37]]};
+  let activePhrase = -1;
+  const phraseBar = id("phrase-seek");
+  function preparePhrases(){
+    activePhrase=-1;
+    const s=segment(), stops=interactionFrames[s.stem];
+    phraseBar.replaceChildren();
+    stops.forEach(([k,name],n)=>{
+      const button=document.createElement("button");
+      button.type="button";
+      button.setAttribute("aria-label","Inspect "+name+" at frame "+(k+1));
+      button.title=name;
+      button.onclick=()=>goFrame(k);
+      const edge=n===2?s.frames:(k+stops[n+1][0]+1)>>1;
+      const prev=n===0?0:(stops[n-1][0]+k+1)>>1;
+      button.style.flex=String(edge-prev);
+      phraseBar.append(button);
+    });
+    displayPhrase(0);
+  }
+  function displayPhrase(k) {
+    const s=segment(), stops=interactionFrames[s.stem];
+    const n=stops.reduce((a,b,i)=>Math.abs(k-b[0])<=Math.abs(k-stops[a][0])?i:a,0);
+    if(n===activePhrase)return;
+    activePhrase=n;
+    const [side,start,len]=excerpts[s.stem][n];
+    const left=side==="L", value=left?s.left_hand:s.right_hand;
+    const text=value.slice(start,start+len);
+    id("phrase-side").textContent=left?"Left hand":"Right hand";
+    id("phrase-side").parentElement.parentElement.dataset.side=side;
+    id("phrase-stage").textContent=stops[n][1];
+    id("phrase-num").textContent="0"+(n+1)+" / 03";
+    id("phrase-text").textContent="“"+text+"”";
+    for(const [isLeft,field] of [[true,"field-left"],[false,"field-right"]]){
+      const el=id(field);
+      if(isLeft!==left){el.textContent=isLeft?s.left_hand:s.right_hand;continue;}
+      const mark=document.createElement("mark");
+      mark.textContent=text;
+      el.replaceChildren(value.slice(0,start),mark,value.slice(start+len));
+    }
+    Array.from(phraseBar.children).forEach((b,j)=>{
+      b.setAttribute("aria-pressed",String(j===n));
+      guide.children[j]?.classList.toggle("now",j===n);
+    });
+  }
   const guide = id("frame-guide");
   const stepBack = id("step-back"), stepNext = id("step-next");
   const framePosition = id("frame-position");
@@ -146,6 +192,7 @@ const PaidexTracks = new Map();
     const k = atFrame(t * 1e6);
     if (!force && k === whichFrame) return;
     whichFrame = k;
+    displayPhrase(k);
     framePosition.textContent = (k + 1) + " / " + track.t.length;
     stepBack.setAttribute("aria-disabled", k === 0);
     stepNext.setAttribute("aria-disabled", k === track.t.length - 1);
@@ -402,7 +449,6 @@ const PaidexTracks = new Map();
   function select(i, j, explicit = false) {
     if (explicit) {
       wanted = true;
-      setRepeat(true);
     }
     const c = clips[i],
       changed = recording !== i;
@@ -423,16 +469,18 @@ const PaidexTracks = new Map();
     write(j);
     if (replaceMedia) {
       writeGuide();
+      preparePhrases();
       jump = 0;
       video.poster = art(c, j);
       video.src = "assets/egostand/" + selected.stem + ".mp4";
       loadTrack(selected.stem);
       video.load();
-    } else seekTo(0);
+    } else {preparePhrases();seekTo(0);}
     schedule();
   }
   function goTo(i, j) {
     select(i, j, true);
+    setRepeat(true);
     id("folio").scrollIntoView({ block: "start" });
     (list.children.length > 1 ? list.children[j] : play).focus({ preventScroll: true });
   }
@@ -542,7 +590,7 @@ const PaidexTracks = new Map();
   room.onclose = () => {
     handView.setMode(false, track, whichFrame);
     handView.clear();
-    document.querySelector(".cap-left").prepend(frame);
+    document.querySelector(".phrase-replay").after(frame);
     schedule();
   };
   for (const dlg of [library, room])
@@ -703,12 +751,13 @@ const PaidexTracks = new Map();
   const args = new URLSearchParams(location.search);
   const i = Math.max(
     0,
-    clips.findIndex((c) => c.slug === args.get("clip")),
+    clips.findIndex((c) => c.slug === (args.get("clip") || "packaging")),
   );
   const j = Math.max(
     0,
     Math.min(clips[i].segments.length - 1, parseInt(args.get("segment"), 10) - 1 || 0),
   );
+  setRepeat(args.has("clip"));
   select(i, j);
   scrollState();
 })();

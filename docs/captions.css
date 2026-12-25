@@ -1456,3 +1456,24 @@
   #study-note small {font-size:11.9px;}
   #study-note:has(+ #room-chapters > button:only-child) {padding-bottom:12px;}
 }
+
+/* Frame-linked excerpts from the archived left and right hand fields. */
+.phrase-replay {--cue:#a43220;padding:13px 0 6px;font-family:var(--sans)}
+.phrase-replay[data-side=L]{--cue:#80530f}
+.phrase-top{display:flex;gap:9px;align-items:center;line-height:1.25;font-size:12px}
+#phrase-side{color:var(--cue);font-weight:680;white-space:nowrap}
+#phrase-stage{padding-left:9px;border-left:1px solid var(--line);color:var(--muted)}
+#phrase-num{font:500 10px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+#phrase-text{margin:7px 0 0;font:500 clamp(17px,2.2cqw,21px)/1.18 var(--serif);color:var(--ink);min-height:2.36em;text-wrap:pretty}
+#phrase-seek{display:flex;gap:5px}
+#phrase-seek button{height:20px;min-width:20px;position:relative}
+#phrase-seek button:before{content:"";position:absolute;inset:8px 0;border-radius:2px;background:var(--hair)}
+#phrase-seek button[aria-pressed=true]:before,#phrase-seek button:hover:before{background:var(--cue)}
+#frame-guide button.now span{outline:2px solid var(--accent);outline-offset:-2px}
+#transcript mark{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(prefers-reduced-motion:no-preference){#transcript mark{animation:cue-in .22s ease-out}@keyframes cue-in{from{background-color:transparent}}}
+@container(max-width:675px){.phrase-replay{order:0;padding:10px 0 0}.phrase-top{font-size:11px}#phrase-text{font-size:17px}#phrase-seek button{height:24px}#phrase-seek button:before{inset:10px 0}}
+.folio .phrase-replay{padding-top:0;padding-bottom:4px}
+.folio .phrase-replay #phrase-text{font-size:clamp(16px,2.1cqw,19px);line-height:1.18}
+.folio #phrase-seek button:hover:before{opacity:.83}
+@container(max-width:675px){.folio .phrase-replay{order:-1;grid-column:1/-1}}

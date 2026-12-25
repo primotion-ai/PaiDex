@@ -28,7 +28,7 @@
     }
   });
 
-  // Table 5. Rows are training order. Columns are inference order.
+  // Table 6. Rows are training order. Columns are inference order.
   const measurements = {
     target: [[25.57, 10.61], [23.94, 22.21]],
     hand: [[55.34, 45.21], [53.18, 54.34]]

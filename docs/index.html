@@ -39,6 +39,8 @@
     <script defer src="assets/moments.js"></script>
     <script defer src="closeup.js"></script>
     <script defer src="page.js"></script>
+    <link rel="stylesheet" href="architecture.css"/>
+    <script defer src="architecture.js"></script>
     <link rel="stylesheet" href="trials.css" />
     <link rel="stylesheet" href="film.css" />
     <script defer src="film.js"></script>
@@ -287,8 +289,8 @@
               </button>
             </div>
             <p class="lede">
-              A task tells us what to accomplish. A caption records which hand holds the object,
-              where the fingers make contact and what changes over the next few seconds.
+              Watch the hands as the recording plays. The highlighted phrase follows the action,
+              and the full caption changes with each interaction. Pause on any frame to inspect the details.
             </p>
             <div
               class="caption-studio"
@@ -317,6 +319,11 @@
               </div>
               <div class="folio" id="folio">
                 <div class="cap-left">
+                  <div class="phrase-replay" aria-label="Synchronized excerpt from the current caption">
+                    <div class="phrase-top"><strong id="phrase-side"></strong><span id="phrase-stage"></span><span id="phrase-num"></span></div>
+                    <div id="phrase-text"></div>
+                    <div id="phrase-seek" role="group" aria-label="Jump to a highlighted action"></div>
+                  </div>
                   <div class="cap-frame">
                     <video
                       id="cap-film"
@@ -462,7 +469,9 @@
             <p class="note cap-provenance">
               <strong>150–271 words per segment.</strong> The scene and both hand descriptions are
               reproduced in full from the model annotations. Select a thumbnail to pause on that frame.
-              We added the titles, bookmarks and highlights for navigation.
+              The segment timestamps come from the original annotations. We matched phrases
+              to visible actions for playback and added titles and bookmarks. The playlist
+              advances through selected excerpts, which may skip time or change recordings.
               Select <strong>Hand tracks</strong> to see the estimated joints projected onto each
               frame. Drag the chart to inspect how far each wrist has moved in 3D from its starting
               position. The tracks come from EgoStand and were not inputs to the captioning model.
@@ -600,6 +609,15 @@
               into the camera view. A flag concerns the data, even when the underlying motion looks
               plausible.
             </p>
+            <h3>Does more data always help?</h3>
+            <p>
+              Restoring incomplete windows and invalid hand tracks increased the training set
+              by an estimated <strong>30.95%</strong>. On EgoDex, paired hand selection fell
+              from <strong>55.34% to 46.18%</strong> and target selection from
+              <strong>25.57% to 18.92%</strong>. A tracking error can make the wrong hand
+              appear to move, even when the instruction is correct.
+              <a class="reference-paper" href="Paidex.pdf#page=7" target="_blank" rel="noopener">Table 3 ↗</a>
+            </p>
             <div class="ledger-summary">
               <h3>How much of one recording survives?</h3>
               <p>
@@ -712,15 +730,31 @@
               During human pretraining, Paidex takes a single egocentric image, the current hand state, and a language prompt.
               It predicts a coordinated sequence of wrist, finger, and head movements.
             </p>
-            <button class="diagram" data-zoom="Paidex architecture">
-              <img
-                loading="lazy"
-                width="1830"
-                height="924"
-                src="assets/figures/architecture.png"
-                alt="Four action tokenizers supervise the Qwen3.5 backbone. The continuous action expert generates trajectories by flow matching."
-              />
-            </button>
+            <figure id="architecture" aria-label="Animated Paidex architecture">
+              <div class="arch-nav" role="group" aria-label="Architecture stages"><button type="button" data-stage="0"><small>01</small>Observation<i></i></button><button type="button" data-stage="1"><small>02</small>Backbone<i></i></button><button type="button" data-stage="2"><small>03</small>Training<i></i></button><button type="button" data-stage="3"><small>04</small>Action expert<i></i></button><button type="button" data-stage="4"><small>05</small>Prediction<i></i></button></div>
+              <div class="arch-view">
+                <button class="diagram" data-zoom="Paidex architecture" type="button">
+                  <img loading="lazy" width="1830" height="924" src="assets/figures/architecture.svg"
+                    alt="Qwen3.5 combines the image, prompt and hand state. The action expert produces continuous motion. Frozen RVQ tokenizers supervise the backbone during training."/>
+                </button>
+                <svg class="arch-flows" aria-hidden="true" viewBox="0 0 990 500" preserveAspectRatio="none">
+                  <g fill="white">
+                    <path data-part="1" d="M227 0H520V237H270V500H227Z"/>
+                    <path data-part="2" d="M520 0H990V181H560V193H506V170H520Z"/>
+                    <path data-part="3" d="M270 237H521V500H270V355H252V338H270Z"/>
+                    <path data-part="4" d="M560 181H990V500H521V193H560Z"/>
+                  </g>
+                  <path data-flow="1" d="M226 48 L280 48" stroke="#92563e" fill="none" pathLength="100"/><path data-flow="1" d="M322 74 L322 96" stroke="#92563e" fill="none" pathLength="100"/><path data-flow="1" d="M226 179 L280 179" stroke="#92563e" fill="none" pathLength="100"/><path data-flow="1" d="M226 438 L247 438 L247 206 L280 206" stroke="#92563e" fill="none" pathLength="100"/><path data-flow="2" d="M506 184 L540 184 L540 150 L561 150" stroke="#c06a0b" fill="none" pathLength="100"/><path data-flow="2" d="M660 77 L660 90" stroke="#c06a0b" fill="none" pathLength="100"/><path data-flow="2" d="M740 104 L756 104" stroke="#c06a0b" fill="none" pathLength="100"/><path data-flow="2" d="M854 64 L889 64" stroke="#c06a0b" fill="none" pathLength="100"/><path data-flow="3" d="M395 221 L395 311" stroke="#d4321c" fill="none" pathLength="100"/><path data-flow="3" d="M247 347 L268 347" stroke="#92563e" fill="none" pathLength="100"/><path data-flow="3" d="M395 437 L395 402" stroke="#92563e" fill="none" pathLength="100"/><path data-flow="4" d="M520 345 L561 345" stroke="#d4321c" fill="none" pathLength="100"/>
+                </svg>
+              </div>
+              <figcaption>
+                <button id="arch-play" type="button" aria-label="Play architecture animation"><svg><use href="#play"/></svg></button>
+                <div><strong id="arch-title"></strong><p id="arch-copy"></p></div>
+              </figcaption>
+              <div class="arch-footer"><button type="button" id="arch-full">Full diagram</button>
+              <a href="assets/figures/architecture.pdf" target="_blank" rel="noopener">Vector PDF ↗</a>
+              <a href="assets/figures/architecture.mp4" target="_blank" rel="noopener">Video · 0:23 ↗</a></div>
+            </figure>
             <h3>Separating hand motion from camera motion</h3>
             <p>
               The left hand rests on the edge of the sink while the right hand scrubs.
@@ -945,9 +979,10 @@
                 </details>
               </div>
               <p class="note">
-                Each line tracks the centroid of five predicted fingertips for one hand over
-                32 steps. White corners mark the requested object. These are model predictions
-                over a fixed image. Scores refer to the selected pair, with four matched seeds.
+                Each line follows the center of five predicted fingertips over 32 steps.
+                White corners mark the target. Playback smooths the motion between steps.
+                Drag the slider to see the original predictions. Scores use the original motion
+                across four matched seeds and measure hand choice or reach direction, not grasp success.
               </p>
             </div>
             <p>
@@ -982,7 +1017,7 @@
               <p class="note">
                 Paired pass rates (%) averaged over four matched seeds.
                 <a href="Paidex.pdf#page=10" target="_blank" rel="noopener"
-                  >Table 4 in the paper ↗</a
+                  >Table 5 in the paper ↗</a
                 >
               </p>
             </div>
@@ -1033,7 +1068,7 @@
               <p class="note">
                 The example uses the original prompt fields from one observation.
                 The rates aggregate the full paired test across prompts and scenes.
-                <a href="Paidex.pdf#page=10" target="_blank" rel="noopener">Table 5 in the paper ↗</a>
+                <a href="Paidex.pdf#page=10" target="_blank" rel="noopener">Table 6 in the paper ↗</a>
               </p>
             </details>
             <h3>Scaling data and model capacity</h3>
@@ -1183,8 +1218,8 @@
             </div>
             <pre><code id="citation-text">@techreport{liang2026paidex,
   title       = {{Paidex}: Dense Interaction Caption is All You Need},
-  author      = {Liang, Shiyi and Meng, Xinpan and Lin, Tong and Bai, Yifan and
-                 Liu, Zihao and He, Haisen and Lang, Siyi and Kang, Zhijie and
+  author      = {Liang, Shiyi and Meng, Xinpan and Lin, Tong and He, Haisen and Bai, Yifan and
+                 Liu, Zihao and Lang, Siyi and Kang, Zhijie and
                  Chang, Xinyuan and Ma, Zhiheng},
   institution = {Primotion},
   year        = {2026},

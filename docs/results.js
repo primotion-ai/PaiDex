@@ -23,7 +23,7 @@
       deltaUnit: "pp",
       baseline: "π₀.₅",
       summary: "Paidex RL",
-      table: 11,
+      table: 12,
       page: 14,
       intro:
         "Paidex RL averaged 66.7% success versus 10.0% for π₀.₅, a 56.7 percentage point gap. The table also shows the gain from reinforcement learning over Paidex SFT.",
@@ -42,7 +42,7 @@
       label: "Policy comparison",
       extra: {
         label: "Demonstration budget",
-        table: 10,
+        table: 11,
         page: 13,
         intro:
           "With ten demonstrations per task, Paidex outperformed π₀.₅ trained with fifty on every task.",
@@ -68,7 +68,7 @@
       deltaUnit: "pp",
       baseline: "TouchWAM-preview",
       summary: "Paidex",
-      table: 13,
+      table: 14,
       page: 15,
       source: "https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/leaderboard.md",
       label: "Task categories",
@@ -84,7 +84,7 @@
         ["FastWAM", "42.7", "20.2", "15.3", "26.4"],
         ["π₀.₅", "40.4", "14.6", "19.7", "24.9"],
       ],
-      text: "Selected policies from Table 13. The three categories cover 17 primitive, 18 functional, and 15 contact-rich tasks. Each of the 50 tasks contributes equally to the mean success rate (%).",
+      text: "Selected policies from Table 14. The three categories cover 17 primitive, 18 functional, and 15 contact-rich tasks. Each of the 50 tasks contributes equally to the mean success rate (%).",
     },
     dex: {
       name: "DexJoCo-X",
@@ -94,7 +94,7 @@
       deltaUnit: "pp",
       baseline: "Being-H0.5 · FAAS",
       summary: "Paidex",
-      table: 14,
+      table: 15,
       page: 15,
       source: "https://github.com/dexjoco-x/DexJoCo-X-public/issues/2#issuecomment-6791780058",
       label: "Policy comparison",
@@ -111,7 +111,7 @@
       text: "DexJoCo-X Training v1 success rates (%). Three rounds of 50 trials for each of 42 hand–task pairs give 6,300 trials per method. The baselines use the published Training v1 reruns.",
       extra: {
         label: "By hand",
-        table: 15,
+        table: 16,
         page: 16,
         intro:
           "Paidex has the highest mean on all seven hands for single-arm tasks and six of seven for bimanual tasks. FAAS leads on bimanual tasks with LEAP.",
@@ -143,7 +143,7 @@
       deltaUnit: "pts",
       baseline: "DexMan",
       summary: "Paidex",
-      table: 16,
+      table: 17,
       page: 16,
       source: "https://bench2dex.github.io/Bench2Dex-Leaderboard/",
       label: "By condition",
@@ -162,10 +162,10 @@
         ["π₀.₅", "35.20", "21.20", "26.80", "26.20", "27.40", "42.05"],
         ["GR00T N1.5", "38.00", "16.30", "24.30", "20.80", "24.90", "40.84"],
       ],
-      text: "Selected comparisons from Table 16. None uses the reference scene. Equi. varies layout, Inv. varies visual conditions, and Full combines both. The first five numeric columns show success rates (%). The composite score also accounts for stage completion and efficiency.",
+      text: "Selected comparisons from Table 17. None uses the reference scene. Equi. varies layout, Inv. varies visual conditions, and Full combines both. The first five numeric columns show success rates (%). The composite score also accounts for stage completion and efficiency.",
       extra: {
         label: "By embodiment",
-        table: 17,
+        table: 18,
         page: 17,
         intro:
           "The same checkpoint runs on all twelve combinations. The tasks assigned to each combination differ, so these rates reflect both task difficulty and robot design.",
@@ -197,7 +197,7 @@
     }))
   );
   const byStage = {
-    label: "By stage", table:11, page:14,
+    label: "By stage", table:12, page:14,
     intro:"Reinforcement learning improves 11 of 15 stage success rates. Both versions pack the cup in 60% of trials. The gain comes at the last step, closing the bag.",
     columns:["Task","Stage","π₀.₅","SFT","RL","Gain (pp)"],
     rows:breakdown.map(({name,stage,values}) => {
@@ -207,7 +207,7 @@
     text:"Rates are percentages over ten trials per policy and task. Gain compares Paidex RL with Paidex SFT. Select a stage to watch a demonstration of that movement.",
     highlight:[4],
   };
-  // Real-world improvements are averaged across tasks before rounding (Table 11).
+  // Real-world improvements are averaged across tasks before rounding (Table 12).
   const keys = Object.keys(metrics);
   function scores(key) {
     const m = metrics[key],

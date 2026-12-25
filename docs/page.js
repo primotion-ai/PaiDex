@@ -357,7 +357,7 @@ function dropPreview() {
   v.load();
   v.remove();
 }
-// Table 11. These are aggregate rates in the order π₀.₅, Paidex SFT and Paidex RL.
+// Table 12. These are aggregate rates in the order π₀.₅, Paidex SFT and Paidex RL.
 // The numbers after each label are chapter positions for replay, independent of evaluation.
 const stageScores = {
   hang: [["Grasp mug",1,40,90,90],["Hang by handle",3,30,80,90]],
@@ -383,7 +383,7 @@ function trialStats(f, study) {
     '</dl><table class="score-part" hidden aria-label="Success at each stage"><thead><tr>' +
     '<th scope="col">Stage</th><th scope="col">π₀.₅</th><th scope="col">SFT</th><th scope="col">RL</th>' +
     '</tr></thead><tbody>'+rows+'</tbody></table>' +
-    '<div class="metric-source">10 trials per policy <a href="Paidex.pdf#page=14" target="_blank" rel="noopener">Table 11 ↗</a></div></div>';
+    '<div class="metric-source">10 trials per policy <a href="Paidex.pdf#page=14" target="_blank" rel="noopener">Table 12 ↗</a></div></div>';
 }
 
 function recordingPanel(f, v) {
