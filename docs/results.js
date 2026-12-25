@@ -503,7 +503,7 @@
         <p class="table-desc">${active.text}</p>
       </div>
       <div class="results-actions">
-        <a href="Paidex.pdf#page=${active.page}" target="_blank" rel="noopener">Paper · Table ${active.table} ${symbol("ext")}</a>
+        <a href="Paidex.pdf?v=1a3a69e56b8e#page=${active.page}" target="_blank" rel="noopener">Paper · Table ${active.table} ${symbol("ext")}</a>
         ${m.source ? `<a target="_blank" rel="noopener" href="${m.source}">Benchmark source ${symbol("ext")}</a>` : ""}
         <button type="button" class="save-data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download CSV</button>
       </div>`;
