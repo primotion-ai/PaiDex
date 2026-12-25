@@ -23,6 +23,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
 from . import quality_snapshot
+from .head_quality import head_motion_limits
 from .prepare import split_for
 
 
@@ -59,9 +60,8 @@ def validate_snapshot(output):
     quiet=snapshot['policy'].get('strict_window_filter',{}).get('stationary_head')
     if quiet:
         peaks=report['kept_head_motion_max']
-        limits=dict(translation=quiet['maximum_translation_m'],rotation=np.deg2rad(quiet['maximum_rotation_degrees']),
-                    speed=quiet['maximum_linear_speed_m_s'],angular_speed=np.deg2rad(quiet['maximum_angular_speed_degrees_s']))
-        for name,limit in limits.items():assert peaks[name]<=limit+1e-6,(name,peaks[name],limit)
+        for name, limit in head_motion_limits(quiet).items():
+            assert peaks[name] <= limit + 1e-6, (name, peaks[name], limit)
     result=dict(status='passed',train_windows=counts['train'],val_windows=counts['val'],
                 disjoint_session_groups=len(groups),head_motion_limits_verified=bool(quiet),
                 subtask_labels_preserved=True,validation_time=time.time())

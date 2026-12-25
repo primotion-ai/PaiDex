@@ -6,6 +6,8 @@ Filter human demonstrations, generate scene and hand captions, and align them wi
 
 ## Filter and Pack
 
+Set head translation and rotation limits in [the motion filter configuration](processing/configs/data/motion_filter_strict.json) under `stationary_head`. A `null` speed limit disables that check.
+
 Filter EgoScale packages from the repository root. Create one entry per package in `packages.jsonl` with the output directory in `folder` and the video key in `source_key`.
 
 ```bash

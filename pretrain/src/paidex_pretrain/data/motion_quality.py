@@ -84,6 +84,8 @@ def strict_window_flags(xyz,source,times,head,observation_times,anchors,targets,
     head = np.asarray(head)
     flags['invalid_head_state'] = (~np.isfinite(head).all(1)) | (np.abs(np.linalg.norm(head[:,3:],axis=1)-1)>.01)
     flags['extreme_head_world_position'] = np.linalg.norm(head[:,:3],axis=1)>policy['maximum_head_position_m']
+    if policy['head_speed'] is None:
+        return flags,m,displacement
     hdt = np.diff(observation_times)
     hs = np.linalg.norm(np.diff(head[:,:3],axis=0),axis=1)/np.maximum(hdt,1e-8)
     bad_head = (hdt>0) & ((hs>policy['head_speed']) | ~np.isfinite(hs))

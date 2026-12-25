@@ -35,6 +35,19 @@ def load_native_head(source_package,source_rows,timestamps,cache_path):
     return poses,valid
 
 
+def head_motion_limits(policy):
+    """Use the same limits for extraction and snapshot validation. Null disables a speed check."""
+    limits = {
+        'translation': policy['maximum_translation_m'],
+        'rotation': np.deg2rad(policy['maximum_rotation_degrees']),
+    }
+    if policy['maximum_linear_speed_m_s'] is not None:
+        limits['speed'] = policy['maximum_linear_speed_m_s']
+    if policy['maximum_angular_speed_degrees_s'] is not None:
+        limits['angular_speed'] = np.deg2rad(policy['maximum_angular_speed_degrees_s'])
+    return limits
+
+
 def stationary_head_flags(poses,valid,times,anchors,targets,policy):
     indices=np.concatenate([np.asarray(anchors)[:,None],targets],axis=1)
     windows=np.asarray(poses)[indices]
@@ -51,9 +64,9 @@ def stationary_head_flags(poses,valid,times,anchors,targets,policy):
     speed=(np.linalg.norm(np.diff(windows[:,:,:3],axis=1),axis=-1)/np.maximum(dt,1e-8)).max(1)
     adjacent_dot=np.sum(q[:,1:]*q[:,:-1],axis=-1)
     angular_speed=(2*np.arccos(np.clip(np.abs(adjacent_dot),0,1))/np.maximum(dt,1e-8)).max(1)
-    flags={'native_head_invalid':~finite|~unit|~valid.all(1)|(dt<=0).any(1)|~np.isfinite(dt).all(1),
-           'head_translation':translation>policy['maximum_translation_m'],
-           'head_rotation':rotation>np.deg2rad(policy['maximum_rotation_degrees']),
-           'head_linear_speed':speed>policy['maximum_linear_speed_m_s'],
-           'head_angular_speed':angular_speed>np.deg2rad(policy['maximum_angular_speed_degrees_s'])}
-    return flags,dict(translation=translation,rotation=rotation,speed=speed,angular_speed=angular_speed)
+    flags={'native_head_invalid':~finite|~unit|~valid.all(1)|(dt<=0).any(1)|~np.isfinite(dt).all(1)}
+    metrics = dict(translation=translation, rotation=rotation, speed=speed, angular_speed=angular_speed)
+    for name, limit in head_motion_limits(policy).items():
+        flag = 'head_linear_speed' if name == 'speed' else 'head_' + name
+        flags[flag] = metrics[name] > limit
+    return flags, metrics
