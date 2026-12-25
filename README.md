@@ -101,8 +101,8 @@ Set `PAIDEX_NODES`, `PAIDEX_GPUS_PER_NODE`, and `PAIDEX_BATCH_SIZE` to control t
 @techreport{liang2026paidex,
   title       = {{Paidex}: Dense Interaction Caption is All You Need},
   author      = {Liang, Shiyi and Meng, Xinpan and Lin, Tong and He, Haisen and Bai, Yifan and
-                 Liu, Zihao and Lang, Siyi and Kang, Zhijie and Zhang, Chi and
-                 Chang, Xinyuan and Ma, Zhiheng},
+                 Liu, Zihao and Lang, Siyi and Mao, Yiming and Kang, Zhijie and Zhang, Chi and
+                 Huang, Chunsen and Zhang, Hanqi and Zhang, Gangcheng and Chang, Xinyuan and Ma, Zhiheng},
   institution = {Primotion},
   year        = {2026},
   url         = {https://primotion-ai.github.io/Paidex/}
